@@ -65,3 +65,6 @@ for (const key of ['monthly','sessions','strategies','market-regimes','direction
 assert.equal(snapshot.signals.unique_exact_matches,snapshot.summary.trades);
 for(const name of ['tokens.css','editorial.css','homepage.css','instrument.js']) assert((await stat(path.join(dist,'assets/v3',name))).isFile());
 console.log('PASS: V3 static research dataset and shared assets');
+
+for (const page of [...mainRoutes,'blog/index.html',...posts.map(name=>'blog/'+name.slice(0,-3)+'/index.html'),'404.html']) {const html=await readFile(path.join(dist,page),'utf8');assert(html.includes('/assets/v3/theme.js'),page+' theme boot missing');assert(html.includes('id="theme-preference"'),page+' theme selector missing');}
+console.log('PASS: theme boot and selector present on all public routes and 404');

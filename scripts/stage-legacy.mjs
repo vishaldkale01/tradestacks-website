@@ -12,7 +12,7 @@ const legacyFiles = [
   'index.html', 'platform.html', 'trading-engine.html', 'dashboard.html',
   'architecture.html', 'research.html', 'research-case-study.html',
   'developers.html', 'contact.html', 'styles.css', 'details.css',
-  'showcase.css', 'docs.css', 'site.js', 'robots.txt', '_headers'
+  'showcase.css', 'docs.css', 'site.js', 'robots.txt', '_headers', '404.html'
 ];
 await mkdir(publicDir, { recursive: true });
 for (const name of legacyFiles) {
@@ -29,7 +29,7 @@ for (const name of posts) {
   if (!/^draft:\s*true\s*$/m.test(source.split('---', 3)[1] || '')) published.push(name);
 }
 const sitePaths = [
-  '/', ...legacyFiles.filter(name => name.endsWith('.html') && name !== 'index.html').map(name => '/' + name),
+  '/', ...legacyFiles.filter(name => name.endsWith('.html') && name !== 'index.html' && name !== '404.html').map(name => '/' + name),
   '/blog/', ...published.map(name => '/blog/' + name.slice(0, -3) + '/')
 ];
 const escapeXml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
