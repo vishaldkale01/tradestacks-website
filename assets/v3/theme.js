@@ -10,15 +10,16 @@ document.addEventListener('DOMContentLoaded',()=>{
 const control=document.getElementById('theme-preference');if(!control)return;
 const host=control.parentElement;control.value=pref;
 const choices=document.createElement('div');choices.className='appearance-options';
-choices.setAttribute('role','group');choices.setAttribute('aria-label','Website appearance');
-for(const v of allowed){const label=document.createElement('label');label.className='appearance-option';label.title=v[0].toUpperCase()+v.slice(1)+' appearance';const input=document.createElement('input');input.type='radio';input.name='appearance';input.value=v;input.setAttribute('aria-label',v[0].toUpperCase()+v.slice(1));label.append(input);const face=document.createElement('span');face.innerHTML=icon(v)+'<span class="appearance-label">'+v[0].toUpperCase()+v.slice(1)+'</span>';label.append(face);choices.append(label)}
+choices.setAttribute('role','radiogroup');choices.setAttribute('aria-label','Theme');const pill=document.createElement('span');pill.className='appearance-pill';pill.setAttribute('aria-hidden','true');choices.append(pill);
+for(const v of allowed){const option=document.createElement('button');option.type='button';option.className='appearance-option';option.dataset.value=v;option.title=v[0].toUpperCase()+v.slice(1);option.setAttribute('role','radio');option.setAttribute('aria-label',option.title);option.innerHTML='<span>'+icon(v)+'<span class="appearance-label">'+option.title+'</span></span>';choices.append(option)}
 const disclosure=document.createElement('button');disclosure.type='button';disclosure.className='appearance-trigger';disclosure.setAttribute('aria-expanded','false');disclosure.setAttribute('aria-controls','appearance-options');choices.id='appearance-options';
 host.append(disclosure,choices);host.classList.add('appearance-enhanced');host.hidden=false;control.hidden=true;control.disabled=true;
-function sync(){control.value=pref;choices.querySelectorAll('input').forEach(r=>r.checked=r.value===pref);disclosure.innerHTML=icon(pref)+'<span>Appearance</span><span aria-hidden="true">⌄</span>';disclosure.setAttribute('aria-label','Appearance: '+pref)}
+function sync(){control.value=pref;choices.style.setProperty('--appearance-index',allowed.indexOf(pref));choices.querySelectorAll('[role=radio]').forEach(r=>{const selected=r.dataset.value===pref;r.setAttribute('aria-checked',String(selected));r.tabIndex=selected?0:-1});disclosure.innerHTML=icon(pref)+'<span>Appearance</span><span aria-hidden="true">⌄</span>';disclosure.setAttribute('aria-label','Appearance: '+pref)}
 function close(restore){host.classList.remove('appearance-open');disclosure.setAttribute('aria-expanded','false');if(restore)disclosure.focus()}
-choices.addEventListener('change',e=>{if(e.target.type!=='radio')return;apply(e.target.value);sync();try{localStorage.setItem(key,pref)}catch(e){}if(matchMedia('(max-width: 1199px)').matches&&e.target.matches(':focus')===false)close(true)});
-choices.addEventListener('click',e=>{if(e.target.type==='radio'&&matchMedia('(max-width: 1199px)').matches)close(true)});
-disclosure.addEventListener('click',()=>{const open=host.classList.toggle('appearance-open');disclosure.setAttribute('aria-expanded',String(open));if(open)choices.querySelector('input:checked')?.focus()});
+function select(value,focus){apply(value);sync();try{localStorage.setItem(key,pref)}catch(e){}if(focus)choices.querySelector('[aria-checked=true]').focus()}
+choices.addEventListener('click',e=>{const option=e.target.closest('[role=radio]');if(!option)return;select(option.dataset.value,false);if(matchMedia('(max-width: 1199px)').matches)close(true);else option.focus()});
+choices.addEventListener('keydown',e=>{const delta={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.key];if(delta===undefined)return;e.preventDefault();select(allowed[(allowed.indexOf(pref)+delta+allowed.length)%allowed.length],true)});
+disclosure.addEventListener('click',()=>{const open=host.classList.toggle('appearance-open');disclosure.setAttribute('aria-expanded',String(open));if(open)choices.querySelector('[aria-checked=true]')?.focus()});
 host.addEventListener('keydown',e=>{if(e.key==='Escape'&&host.classList.contains('appearance-open')){e.preventDefault();e.stopPropagation();close(true)}});
 document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))close(false)});
 document.addEventListener('focusin',e=>{if(!host.contains(e.target))close(false)});

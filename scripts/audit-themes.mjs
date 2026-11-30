@@ -9,7 +9,7 @@ const routes=['/','/platform.html','/trading-engine.html','/dashboard.html','/ar
 const browser=await chromium.launch();
 const results={routes:[],functional:[],baseline:[],limitations:['Computed contrast checks only evaluate solid backgrounds; gradients, images, filters and non-unit opacity are flagged for manual inspection. Axe supplements these checks.','Screenshots are local built output, not independently fetched Cloudflare deployment.']};
 const key='tradestack-theme';
-async function choose(p,value){const trigger=p.locator('.appearance-trigger');if(await trigger.isVisible()&&await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();await p.locator('input[name=appearance][value='+value+']').check();}
+async function choose(p,value){const trigger=p.locator('.appearance-trigger');if(await trigger.isVisible()&&await trigger.getAttribute('aria-expanded')!=='true')await trigger.click();await p.locator('[role=radio][data-value='+value+']').click();}
 async function preference(p){return p.locator('html').getAttribute('data-theme-preference');}
 function slug(route){return route.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'home'}
 async function ready(page,url){const res=await page.goto(url,{waitUntil:'networkidle'});assert(res&&res.ok(),url);await page.locator('main').waitFor();await page.evaluate(()=>document.fonts.ready);}
