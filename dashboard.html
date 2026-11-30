@@ -33,49 +33,7 @@
 <section class="section page-content" id="workspace"><div class="container">
 <div class="section-intro"><div><span class="section-overline">01 / WORKSPACE TOUR</span><h2>Explore the modules.<br><span>Without an account.</span></h2></div><p>Explore screened historical paper-trading records in a read-only research workspace. No live account or order execution is connected.</p></div>
 
-<div class="workspace-demo" data-demo="dashboard">
-<div class="demo-sidebar">
-  <div class="demo-brand"><span class="demo-brand-icon">T<span>↗</span></span><div>TRADESTACK<small>OPERATOR VIEW</small></div></div>
-  <div class="demo-section-label">WORKSPACE MODULES</div>
-  <div class="demo-tabs" role="tablist" aria-label="Explore dashboard modules">
-    <button class="demo-tab active" type="button" data-demo-tab="overview" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview"><span>▣</span> Overview</button>
-    <button class="demo-tab" type="button" data-demo-tab="configuration" role="tab" id="tab-configuration" aria-selected="false" aria-controls="panel-configuration" tabindex="-1"><span>☷</span> Configuration</button>
-    <button class="demo-tab" type="button" data-demo-tab="sessions" role="tab" id="tab-sessions" aria-selected="false" aria-controls="panel-sessions" tabindex="-1"><span>◷</span> Past sessions</button>
-    <button class="demo-tab" type="button" data-demo-tab="trades" role="tab" id="tab-trades" aria-selected="false" aria-controls="panel-trades" tabindex="-1"><span>⇄</span> Trade history</button>
-    <button class="demo-tab" type="button" data-demo-tab="signals" role="tab" id="tab-signals" aria-selected="false" aria-controls="panel-signals" tabindex="-1"><span>⌁</span> Signals</button>
-    <button class="demo-tab" type="button" data-demo-tab="analytics" role="tab" id="tab-analytics" aria-selected="false" aria-controls="panel-analytics" tabindex="-1"><span>▥</span> Analytics</button>
-  </div>
-  <div class="demo-sidebar-footer"><span class="demo-dot"></span> PAPER ENVIRONMENT<div>HISTORICAL PAPER RECORDS · READ ONLY</div></div>
-</div>
-<div class="demo-main"><div class="history-filter"><label for="recorded-date">Recorded date</label><select id="recorded-date" disabled><option>Loading recorded dates</option></select><p id="history-status" role="status">Loading historical research data.</p></div>
-  <div class="demo-header"><div><span>WORKSPACE / DOCUMENTED MODULES</span><strong>Historical paper-trading dashboard</strong></div><span class="demo-mode">RECORDED RESEARCH DATA</span></div>
-  <div class="demo-panel active" data-demo-panel="overview" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
-    <div class="demo-title"><div><span>01 / OVERVIEW</span><h3>Session overview</h3><p>Paper-session health and market context at a glance.</p></div><span class="demo-chip">RECORDED DATE</span></div>
-    <div class="demo-kpis"><div><small>SESSION STATE</small><strong>Standby</strong><span>Illustrative, not live</span></div><div><small>DAILY NET P&amp;L</small><strong>—</strong><span>No connected account</span></div><div><small>MARKET FEED</small><strong>—</strong><span>Not streaming</span></div><div><small>ENTRY PROTECTION</small><strong>—</strong><span>No live risk state</span></div></div>
-    <div class="demo-module"><div class="demo-module-head"><h4>Market snapshot</h4><span>LATEST STORED OBSERVATION</span></div><div class="demo-snapshot"><div><small>Open</small><strong>—</strong></div><div><small>High</small><strong>—</strong></div><div><small>Low</small><strong>—</strong></div><div><small>Close</small><strong>—</strong></div><div><small>VWAP</small><strong>—</strong></div><div><small>Trend</small><strong>—</strong></div><div><small>Regime</small><strong>—</strong></div><div><small>Bias</small><strong>—</strong></div></div></div>
-  </div>
-  <div class="demo-panel" data-demo-panel="configuration" role="tabpanel" id="panel-configuration" aria-labelledby="tab-configuration" hidden>
-    <div class="demo-title"><div><span>02 / CONFIGURATION</span><h3>Paper session setup</h3><p>Review account-scoped capital, lot settings, recorder and supported risk controls before starting a session.</p></div><span class="demo-chip">VIEW ONLY</span></div>
-    <div class="demo-module"><div class="demo-module-head"><h4>Configuration categories</h4><span>NO EDITABLE VALUES HERE</span></div><div class="demo-tiles"><div><strong>Capital &amp; lots</strong><small>Simulated allocation and position sizing</small></div><div><strong>Risk boundaries</strong><small>Daily drawdown and cooldown settings</small></div><div><strong>Market recorder</strong><small>Capture controls and recording status</small></div><div><strong>Session controls</strong><small>Start / stop in the protected application</small></div></div></div><p class="demo-guidance">The real dashboard requires an authenticated Upstox session and a reachable Python engine. No action in this preview controls trading.</p>
-  </div>
-  <div class="demo-panel" data-demo-panel="sessions" role="tabpanel" id="panel-sessions" aria-labelledby="tab-sessions" hidden>
-    <div class="demo-title"><div><span>03 / PAST SESSIONS</span><h3>Session history</h3><p>Review past session IDs, strategy versions, recorded trade counts and signal classifications.</p></div><span class="demo-chip">SAVED HISTORY</span></div>
-    <div class="demo-module"><div class="demo-module-head"><h4>Session records</h4><span>SCREENED RECORDED DATES</span></div><div class="demo-table"><div class="demo-table-head"><span>SESSION</span><span>TRADES</span><span>SIGNALS</span><span>NET P&amp;L</span></div><div class="demo-table-empty">Authenticated history would appear here. No real or invented results are displayed.</div></div></div><p class="demo-guidance">Stored session summaries depend on MongoDB data and the selected user's records.</p>
-  </div>
-  <div class="demo-panel" data-demo-panel="trades" role="tabpanel" id="panel-trades" aria-labelledby="tab-trades" hidden>
-    <div class="demo-title"><div><span>04 / TRADE HISTORY</span><h3>Inspect the full lifecycle</h3><p>Explore instrument, direction, entry and exit, quantity, reason and cost-aware P&amp;L fields.</p></div><span class="demo-chip">PAPER RECORDS</span></div>
-    <div class="demo-module"><div class="demo-module-head"><h4>Trade journal</h4><span>SCREENED PAPER TRADES</span></div><div class="demo-table"><div class="demo-table-head"><span>TRADE</span><span>ENTRY</span><span>EXIT</span><span>NET P&amp;L</span></div><div class="demo-table-empty">No trades loaded in this public preview.</div></div></div><p class="demo-guidance">Actual net P&amp;L and exit reasons require reconciliation; they are not published in this demo.</p>
-  </div>
-  <div class="demo-panel" data-demo-panel="signals" role="tabpanel" id="panel-signals" aria-labelledby="tab-signals" hidden>
-    <div class="demo-title"><div><span>05 / SIGNALS</span><h3>Explain the decision</h3><p>Saved signal data includes setup, context, decisions and rejection reasons, with trade links when available.</p></div><span class="demo-chip">AUDIT CONTEXT</span></div>
-    <div class="demo-module"><div class="demo-module-head"><h4>Signal investigation</h4><span>DATA FIELDS</span></div><div class="demo-tiles"><div><strong>Setup / direction</strong><small>Which candidate was evaluated?</small></div><div><strong>Market context</strong><small>Trend, regime, indicators and score</small></div><div><strong>Decision / rejection</strong><small>Which gate allowed or prevented entry?</small></div><div><strong>Linked trade</strong><small>Which order, if any, resulted?</small></div></div></div><p class="demo-guidance">Signal metadata should be read with the corresponding audit log and recorded trade before asserting causality.</p>
-  </div>
-  <div class="demo-panel" data-demo-panel="analytics" role="tabpanel" id="panel-analytics" aria-labelledby="tab-analytics" hidden>
-    <div class="demo-title"><div><span>06 / ANALYTICS</span><h3>Compare paper results</h3><p>Date-filtered trade analytics are queried from MongoDB rather than transient Redis session state.</p></div><span class="demo-chip">RESEARCH VIEW</span></div>
-    <div class="demo-kpis"><div><small>NET P&amp;L</small><strong>—</strong><span>After estimated charges</span></div><div><small>WIN RATE</small><strong>—</strong><span>Trade sample required</span></div><div><small>TRADES</small><strong>—</strong><span>No history connected</span></div><div><small>EXIT ATTRIBUTION</small><strong>—</strong><span>Audit required</span></div></div><div class="demo-module"><div class="demo-module-head"><h4>Performance data</h4><span>SCREENED LEDGER</span></div><div class="demo-placeholder-chart"><span>No invented equity curve or account performance.</span></div></div>
-  </div>
-</div>
-</div>
+<iframe class="historical-workspace-frame" src="/assets/v3/workspace/index.html" title="Read-only historical paper trading workspace" loading="eager" style="width:100%;height:960px;border:1px solid var(--ts-border);border-radius:8px;display:block"></iframe>
 <p class="small-source-note">This read-only research dashboard presents selected historical paper-trading records. Results reflect simulated execution and estimated trading costs, not live-account returns. Recorded dates are not verified engine sessions. Historical quote, fee and timestamp limitations remain. <a href="/research.html">Research methodology and limitations</a>.</p>
 </div></section>
 
@@ -100,5 +58,5 @@
 </div>
 <div class="detail-actions"><a class="button button-primary" href="/trading-engine.html">Explore trading engine <span aria-hidden="true">↗</span></a><a class="button button-outline" href="/contact.html">Contact the project <span aria-hidden="true">→</span></a></div>
 </div></section></main><footer class="site-footer"><div class="container"><div class="footer-main"><div><a class="footer-wordmark" href="/"><img class="footer-logo" src="/assets/tradestack-logo.webp" width="34" height="34" loading="lazy" alt="">trade<span>stack</span><b>.</b></a><p>Research. Replay. Refine.<br>Independent algo-trading engineering.</p></div><div class="footer-links"><a href="/platform.html">Platform</a><a href="/trading-engine.html">Engine</a><a href="/dashboard.html">Dashboard</a><a href="/architecture.html">Architecture</a><a href="/research.html">Research</a><a href="/#roadmap">Roadmap</a><a href="/contact.html">Contact</a><a href="/developers.html">Developers</a><a href="/blog/">Journal</a><a href="/research-case-study.html">Case study</a><a href="https://www.linkedin.com/in/algodev01/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.youtube.com/@tradeStack01" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://github.com/vishaldkale01/tradestacks-website" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div><p class="legal-copy">For education, software engineering and independent research. TradeStack is not a broker, investment advisor, or publicly available live-execution service. Simulated outcomes are not live-account returns. Derivatives trading involves substantial financial risk; past or simulated performance does not guarantee future results.</p><div class="footer-bottom"><span>© <span id="year">2026</span> TradeStack</span><span>Built for transparency · India</span><a href="/">Back to top ↑</a></div></div></footer>
-  <script src="/site.js" defer></script><script src="/assets/v3/dashboard-history.js" defer></script>
+  <script src="/site.js" defer></script>
 </body></html>
