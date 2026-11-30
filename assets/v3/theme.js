@@ -11,17 +11,18 @@ const control=document.getElementById('theme-preference');if(!control)return;
 const host=control.parentElement;control.value=pref;
 const choices=document.createElement('div');choices.className='appearance-options';
 choices.setAttribute('role','group');choices.setAttribute('aria-label','Website appearance');
-for(const v of allowed){const label=document.createElement('label');label.className='appearance-option';const input=document.createElement('input');input.type='radio';input.name='appearance';input.value=v;input.setAttribute('aria-label',v[0].toUpperCase()+v.slice(1));label.append(input);const face=document.createElement('span');face.innerHTML=icon(v)+'<span class="appearance-label">'+v[0].toUpperCase()+v.slice(1)+'</span>';label.append(face);choices.append(label)}
+for(const v of allowed){const label=document.createElement('label');label.className='appearance-option';label.title=v[0].toUpperCase()+v.slice(1)+' appearance';const input=document.createElement('input');input.type='radio';input.name='appearance';input.value=v;input.setAttribute('aria-label',v[0].toUpperCase()+v.slice(1));label.append(input);const face=document.createElement('span');face.innerHTML=icon(v)+'<span class="appearance-label">'+v[0].toUpperCase()+v.slice(1)+'</span>';label.append(face);choices.append(label)}
 const disclosure=document.createElement('button');disclosure.type='button';disclosure.className='appearance-trigger';disclosure.setAttribute('aria-expanded','false');disclosure.setAttribute('aria-controls','appearance-options');choices.id='appearance-options';
 host.append(disclosure,choices);host.classList.add('appearance-enhanced');host.hidden=false;control.hidden=true;control.disabled=true;
 function sync(){control.value=pref;choices.querySelectorAll('input').forEach(r=>r.checked=r.value===pref);disclosure.innerHTML=icon(pref)+'<span>Appearance</span><span aria-hidden="true">⌄</span>';disclosure.setAttribute('aria-label','Appearance: '+pref)}
 function close(restore){host.classList.remove('appearance-open');disclosure.setAttribute('aria-expanded','false');if(restore)disclosure.focus()}
-choices.addEventListener('change',e=>{if(e.target.type!=='radio')return;apply(e.target.value);sync();try{localStorage.setItem(key,pref)}catch(e){}if(matchMedia('(max-width: 1100px)').matches)close(true)});
+choices.addEventListener('change',e=>{if(e.target.type!=='radio')return;apply(e.target.value);sync();try{localStorage.setItem(key,pref)}catch(e){}if(matchMedia('(max-width: 1199px)').matches&&e.target.matches(':focus')===false)close(true)});
+choices.addEventListener('click',e=>{if(e.target.type==='radio'&&matchMedia('(max-width: 1199px)').matches)close(true)});
 disclosure.addEventListener('click',()=>{const open=host.classList.toggle('appearance-open');disclosure.setAttribute('aria-expanded',String(open));if(open)choices.querySelector('input:checked')?.focus()});
 host.addEventListener('keydown',e=>{if(e.key==='Escape'&&host.classList.contains('appearance-open')){e.preventDefault();e.stopPropagation();close(true)}});
 document.addEventListener('pointerdown',e=>{if(!host.contains(e.target))close(false)});
 document.addEventListener('focusin',e=>{if(!host.contains(e.target))close(false)});
 window.addEventListener('storage',e=>{if(e.key===key||e.key===null){apply(e.newValue||'system');sync()}});
-matchMedia('(max-width: 1100px)').addEventListener('change',()=>close(false));sync();
+matchMedia('(max-width: 1199px)').addEventListener('change',()=>close(false));sync();
 });
 })();

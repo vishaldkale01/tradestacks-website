@@ -19,7 +19,7 @@
       if (event.key === "Escape" && nav.classList.contains("is-open")) { closeMenu(); menuButton.focus(); }
     });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 1100) closeMenu();
+      if (window.innerWidth > 1199) closeMenu();
     });
   }
 
