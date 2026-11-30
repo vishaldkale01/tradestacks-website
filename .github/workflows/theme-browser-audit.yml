@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -19,6 +21,8 @@ jobs:
       - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright @axe-core/playwright
       - run: npx playwright install --with-deps chromium
       - name: Build pre-correction baseline
+        id: baseline
+        continue-on-error: true
         run: |
           git worktree add --detach /tmp/tradestack-before 9db0c369dd7f529c5333b75fb4118756f9168ece
           cd /tmp/tradestack-before
@@ -27,8 +31,18 @@ jobs:
       - name: Render and audit
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > /tmp/tradestack-after.log 2>&1 &
-          python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/tradestack-before/dist > /tmp/tradestack-before.log 2>&1 &
+          if [ -d /tmp/tradestack-before/dist ]; then python3 -m http.server 4174 --bind 127.0.0.1 --directory /tmp/tradestack-before/dist > /tmp/tradestack-before.log 2>&1 & fi
+          export BASELINE_AVAILABLE=${{ steps.baseline.outcome == 'success' }}
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node scripts/audit-themes.mjs
+      - name: Lighthouse mobile audit
+        if: always()
+        continue-on-error: true
+        run: |
+          python3 -m http.server 4175 --bind 127.0.0.1 --directory dist > /tmp/tradestack-lighthouse.log 2>&1 &
+          mkdir -p evidence/theme-audit
+          sleep 2
+          npx --yes lighthouse http://127.0.0.1:4175/ --chrome-flags="--headless --no-sandbox" --output=json --output-path=evidence/theme-audit/lighthouse.json --quiet
       - uses: actions/upload-artifact@v4
         if: always()
         with:
