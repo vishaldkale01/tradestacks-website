@@ -3,6 +3,22 @@
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#site-nav");
 
+  const shell = document.querySelector('.nav-shell');
+  if (shell && !shell.querySelector('.header-tools')) {
+    const tools = document.createElement('div');
+    tools.className = 'header-tools';
+    for (const el of shell.querySelectorAll(':scope > .header-github, :scope > .theme-control, :scope > .menu-toggle')) tools.append(el);
+    shell.append(tools);
+  }
+  if (nav) {
+    const path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+    for (const link of nav.querySelectorAll('a')) {
+      const target = new URL(link.href).pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+      const active = path === target || (target === '/blog' && path.startsWith('/blog/')) || (target === '/research' && path === '/research-case-study');
+      if (active) link.setAttribute('aria-current','page');
+      else link.removeAttribute('aria-current');
+    }
+  }
   if (menuButton && nav) {
     const closeMenu = () => {
       nav.classList.remove("is-open");
