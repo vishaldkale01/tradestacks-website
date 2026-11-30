@@ -1,0 +1,554 @@
+{
+  "accounting-era": [
+    {
+      "month": "2026-03",
+      "records": 5,
+      "zero_net": 5,
+      "mismatch": 4
+    },
+    {
+      "month": "2026-04",
+      "records": 9,
+      "zero_net": 9,
+      "mismatch": 9
+    },
+    {
+      "month": "2026-05",
+      "records": 14,
+      "zero_net": 14,
+      "mismatch": 9
+    },
+    {
+      "month": "2026-06",
+      "records": 75,
+      "zero_net": 75,
+      "mismatch": 70
+    },
+    {
+      "month": "2026-07",
+      "records": 44,
+      "zero_net": 44,
+      "mismatch": 42
+    },
+    {
+      "month": "2026-08",
+      "records": 28,
+      "zero_net": 28,
+      "mismatch": 20
+    },
+    {
+      "month": "2026-09",
+      "records": 94,
+      "zero_net": 94,
+      "mismatch": 87
+    },
+    {
+      "month": "2026-10",
+      "records": 75,
+      "zero_net": 0,
+      "mismatch": 0
+    },
+    {
+      "month": "2026-11",
+      "records": 66,
+      "zero_net": 0,
+      "mismatch": 0
+    }
+  ],
+  "data-quality": {
+    "all_closed": 410,
+    "legacy": 269,
+    "legacy_mismatch": 241,
+    "legacy_zero_net_and_fee": 269,
+    "recent_excluded": 5
+  },
+  "direction": [
+    {
+      "category": "PUT",
+      "trades": 50,
+      "wins": 21,
+      "losses": 29,
+      "net": -9977.082311744
+    },
+    {
+      "category": "CALL",
+      "trades": 86,
+      "wins": 40,
+      "losses": 46,
+      "net": 13812.072240022
+    }
+  ],
+  "exit-analysis": [
+    {
+      "category": "BREAK_EVEN",
+      "trades": 10,
+      "wins": 3,
+      "losses": 7,
+      "net": -1223.37097498
+    },
+    {
+      "category": "TARGET_TRAIL_HIT",
+      "trades": 32,
+      "wins": 32,
+      "losses": 0,
+      "net": 64331.329867984
+    },
+    {
+      "category": "STOP_LOSS",
+      "trades": 55,
+      "wins": 0,
+      "losses": 55,
+      "net": -69104.199769328
+    },
+    {
+      "category": "PROFIT_LOCK",
+      "trades": 18,
+      "wins": 14,
+      "losses": 4,
+      "net": 4676.469735597
+    },
+    {
+      "category": "TRAILING_STOP_LOSS",
+      "trades": 21,
+      "wins": 12,
+      "losses": 9,
+      "net": 5154.761069005
+    }
+  ],
+  "market-regimes": [
+    {
+      "category": "TRENDING",
+      "trades": 51,
+      "wins": 24,
+      "losses": 27,
+      "net": 2235.467917625991
+    },
+    {
+      "category": "WEAK_TREND",
+      "trades": 30,
+      "wins": 9,
+      "losses": 21,
+      "net": -13042.752732385994
+    },
+    {
+      "category": "RANGE",
+      "trades": 44,
+      "wins": 23,
+      "losses": 21,
+      "net": 14647.82548221099
+    },
+    {
+      "category": "PARABOLIC",
+      "trades": 11,
+      "wins": 5,
+      "losses": 6,
+      "net": -5.55073917300831
+    }
+  ],
+  "metadata": {
+    "status": "provisional screened cohort; not publication approved",
+    "cutoff": "2026-11-30T05:30:00Z",
+    "latest_trade_entry": "2026-11-27T06:11:00Z",
+    "latest_signal": "2026-11-30T05:29:00.814Z",
+    "latest_snapshot": "2026-11-30T05:29:19.918Z",
+    "latest_audit": "2026-11-30T03:47:39.894Z",
+    "source": "MongoDB Atlas upstox_trading.trades, read-only aggregation",
+    "coverage": [
+      "2026-10-01",
+      "2026-11-27"
+    ],
+    "usable_dates": 29,
+    "raw_recent": 141,
+    "excluded": 5,
+    "method": "screen-v0.2: PAPER CLOSED, positive entry/exit/quantity, logical ID present, timestamps present, gross minus estimated fees reconciles to stored net within INR 0.02; entry date grouped by stored timestamp +05:30; no historical timestamp repair; logical IDs screened for duplicates in initial audit; cutoff not atomic.",
+    "limitations": [
+      "No atomic snapshot; cutoff on entry timestamp, not mutation history",
+      "113 logical signal-ID and 23 ObjectId matches; all 136 uniquely attributed in two-pass lookup; same stored calendar date, not verified session time; conversion unavailable",
+      "No independent historical fee or quote validation",
+      "Legacy dates excluded; session activity not established"
+    ],
+    "attribution_method": "Prefer exact signal_id; for previously unmatched 24-hex references, exact _id ObjectId lookup; all 136 distinct references, no ambiguity in selected matches.",
+    "excluded_only_dates": [
+      "2026-10-01",
+      "2026-11-23"
+    ]
+  },
+  "monthly": [
+    {
+      "month": "2026-10",
+      "trades": 74,
+      "wins": 32,
+      "losses": 42,
+      "gross": -4641,
+      "charges": 9637.289227802,
+      "net": -14278.289227802
+    },
+    {
+      "month": "2026-11",
+      "trades": 62,
+      "wins": 29,
+      "losses": 33,
+      "gross": 26790,
+      "charges": 8676.720843919,
+      "net": 18113.279156081
+    }
+  ],
+  "sessions": [
+    {
+      "date": "2026-10-06",
+      "trades": 4,
+      "wins": 0,
+      "losses": 4,
+      "gross": -2779.5,
+      "charges": 633.424783959,
+      "net": -3412.924783959,
+      "cumulative": -3412.924783959
+    },
+    {
+      "date": "2026-10-07",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "gross": 838.5,
+      "charges": 617.513004915,
+      "net": 220.986995085,
+      "cumulative": -3191.937788874
+    },
+    {
+      "date": "2026-10-08",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "gross": 927,
+      "charges": 308.037024918,
+      "net": 618.962975082,
+      "cumulative": -2572.974813792
+    },
+    {
+      "date": "2026-10-09",
+      "trades": 5,
+      "wins": 2,
+      "losses": 3,
+      "gross": -1441.5,
+      "charges": 761.042155359,
+      "net": -2202.542155359,
+      "cumulative": -4775.516969151
+    },
+    {
+      "date": "2026-10-13",
+      "trades": 5,
+      "wins": 3,
+      "losses": 2,
+      "gross": 1044,
+      "charges": 715.710655188,
+      "net": 328.28934481199997,
+      "cumulative": -4447.227624339
+    },
+    {
+      "date": "2026-10-14",
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "gross": 2146.5,
+      "charges": 426.692547177,
+      "net": 1719.807452823,
+      "cumulative": -2727.4201715159998
+    },
+    {
+      "date": "2026-10-16",
+      "trades": 4,
+      "wins": 1,
+      "losses": 3,
+      "gross": -2368.5,
+      "charges": 439.668618013,
+      "net": -2808.168618013,
+      "cumulative": -5535.588789529
+    },
+    {
+      "date": "2026-10-19",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "gross": -574.5,
+      "charges": 497.821989987,
+      "net": -1072.321989987,
+      "cumulative": -6607.910779516
+    },
+    {
+      "date": "2026-10-21",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "gross": 796.5,
+      "charges": 477.029543727,
+      "net": 319.470456273,
+      "cumulative": -6288.4403232429995
+    },
+    {
+      "date": "2026-10-22",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "gross": 621,
+      "charges": 383.89284346,
+      "net": 237.10715654,
+      "cumulative": -6051.333166703
+    },
+    {
+      "date": "2026-10-23",
+      "trades": 7,
+      "wins": 2,
+      "losses": 5,
+      "gross": -1701,
+      "charges": 814.335150054,
+      "net": -2515.335150054,
+      "cumulative": -8566.668316757
+    },
+    {
+      "date": "2026-10-26",
+      "trades": 10,
+      "wins": 5,
+      "losses": 5,
+      "gross": -141,
+      "charges": 1057.00075083,
+      "net": -1198.00075083,
+      "cumulative": -9764.669067587001
+    },
+    {
+      "date": "2026-10-27",
+      "trades": 6,
+      "wins": 2,
+      "losses": 4,
+      "gross": -3976.5,
+      "charges": 499.481116593,
+      "net": -4475.9811165930005,
+      "cumulative": -14240.650184180002
+    },
+    {
+      "date": "2026-10-28",
+      "trades": 4,
+      "wins": 1,
+      "losses": 3,
+      "gross": -885,
+      "charges": 669.222685158,
+      "net": -1554.2226851579999,
+      "cumulative": -15794.872869338002
+    },
+    {
+      "date": "2026-10-29",
+      "trades": 7,
+      "wins": 4,
+      "losses": 3,
+      "gross": 2484,
+      "charges": 1172.689251156,
+      "net": 1311.310748844,
+      "cumulative": -14483.562120494002
+    },
+    {
+      "date": "2026-10-30",
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "gross": 369,
+      "charges": 163.727107308,
+      "net": 205.272892692,
+      "cumulative": -14278.289227802
+    },
+    {
+      "date": "2026-11-02",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "gross": -1324.5,
+      "charges": 318.870126891,
+      "net": -1643.370126891,
+      "cumulative": -15921.659354693002
+    },
+    {
+      "date": "2026-11-04",
+      "trades": 2,
+      "wins": 0,
+      "losses": 2,
+      "gross": -1522.5,
+      "charges": 306.498030615,
+      "net": -1828.998030615,
+      "cumulative": -17750.657385308
+    },
+    {
+      "date": "2026-11-05",
+      "trades": 4,
+      "wins": 3,
+      "losses": 1,
+      "gross": 8841,
+      "charges": 603.509779782,
+      "net": 8237.490220218,
+      "cumulative": -9513.16716509
+    },
+    {
+      "date": "2026-11-06",
+      "trades": 7,
+      "wins": 3,
+      "losses": 4,
+      "gross": 1177.5,
+      "charges": 1117.532709326,
+      "net": 59.96729067399997,
+      "cumulative": -9453.199874416001
+    },
+    {
+      "date": "2026-11-09",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "gross": 2251.5,
+      "charges": 636.087685077,
+      "net": 1615.412314923,
+      "cumulative": -7837.787559493001
+    },
+    {
+      "date": "2026-11-11",
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "gross": 5220,
+      "charges": 499.215206442,
+      "net": 4720.784793558,
+      "cumulative": -3117.0027659350008
+    },
+    {
+      "date": "2026-11-12",
+      "trades": 6,
+      "wins": 0,
+      "losses": 6,
+      "gross": -4272,
+      "charges": 920.55590607,
+      "net": -5192.55590607,
+      "cumulative": -8309.558672005001
+    },
+    {
+      "date": "2026-11-17",
+      "trades": 9,
+      "wins": 5,
+      "losses": 4,
+      "gross": 5547,
+      "charges": 1163.98231296,
+      "net": 4383.01768704,
+      "cumulative": -3926.5409849650014
+    },
+    {
+      "date": "2026-11-18",
+      "trades": 7,
+      "wins": 2,
+      "losses": 5,
+      "gross": -1441.5,
+      "charges": 874.550925861,
+      "net": -2316.050925861,
+      "cumulative": -6242.591910826001
+    },
+    {
+      "date": "2026-11-19",
+      "trades": 5,
+      "wins": 2,
+      "losses": 3,
+      "gross": 1614,
+      "charges": 586.822464468,
+      "net": 1027.177535532,
+      "cumulative": -5215.414375294002
+    },
+    {
+      "date": "2026-11-20",
+      "trades": 9,
+      "wins": 6,
+      "losses": 3,
+      "gross": 7491,
+      "charges": 830.795278428,
+      "net": 6660.204721572,
+      "cumulative": 1444.7903462779987
+    },
+    {
+      "date": "2026-11-25",
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "gross": 774,
+      "charges": 405.91415537,
+      "net": 368.08584463,
+      "cumulative": 1812.8761909079985
+    },
+    {
+      "date": "2026-11-27",
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "gross": 2434.5,
+      "charges": 412.386262629,
+      "net": 2022.113737371,
+      "cumulative": 3834.9899282789984
+    }
+  ],
+  "signals": {
+    "documents_before_cutoff": 272160,
+    "unique_exact_matches": 136,
+    "unmatched_or_ambiguous": 0,
+    "generated": null,
+    "rejected": null,
+    "conversion_rate": null,
+    "logical_id_matches": 113,
+    "object_id_matches": 23,
+    "stored_date_mismatches": 0
+  },
+  "strategies": [
+    {
+      "category": "EMA_RETEST",
+      "trades": 98,
+      "wins": 46,
+      "losses": 52,
+      "net": 13333.858737752977
+    },
+    {
+      "category": "VWAP_BOUNCE",
+      "trades": 10,
+      "wins": 3,
+      "losses": 7,
+      "net": -5993.230243350006
+    },
+    {
+      "category": "HS_BOTTOM",
+      "trades": 10,
+      "wins": 5,
+      "losses": 5,
+      "net": 1116.225849247001
+    },
+    {
+      "category": "DOUBLE_BOTTOM",
+      "trades": 5,
+      "wins": 2,
+      "losses": 3,
+      "net": 279.09762458900406
+    },
+    {
+      "category": "MOMENTUM_ENTRY",
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "net": 164.7238402529986
+    },
+    {
+      "category": "DOUBLE_TOP",
+      "trades": 9,
+      "wins": 3,
+      "losses": 6,
+      "net": -5065.685880213999
+    }
+  ],
+  "summary": {
+    "trades": 136,
+    "wins": 61,
+    "losses": 75,
+    "gross": 22149,
+    "charges": 18314.010071721,
+    "net": 3834.9899282790007,
+    "win_rate": 0.4485294117647059,
+    "profit_factor": 1.0521961661125283,
+    "drawdown": 17750.657385308015
+  }
+}

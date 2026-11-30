@@ -56,3 +56,15 @@ for (const file of [...mainRoutes,'blog/index.html',...posts.map(name=>'blog/'+n
   }
 }
 console.log('PASS: ' + mainRoutes.length + ' unchanged legacy pages; ' + posts.length + ' Astro articles, sitemap, RSS, links and brand assets verified.');
+
+const snapshot = JSON.parse(await readFile(path.join(dist,'assets/v3/research/snapshot.json'),'utf8'));
+for (const key of ['monthly','sessions','strategies','market-regimes','direction','exit-analysis']) {
+ const rows=snapshot[key]; assert.equal(rows.reduce((s,r)=>s+r.trades,0),snapshot.summary.trades,key+' trade count');
+ assert(Math.abs(rows.reduce((s,r)=>s+r.net,0)-snapshot.summary.net)<0.02,key+' net reconciliation');
+}
+assert.equal(snapshot.signals.unique_exact_matches,snapshot.summary.trades);
+for(const name of ['tokens.css','editorial.css','homepage.css','instrument.js']) assert((await stat(path.join(dist,'assets/v3',name))).isFile());
+console.log('PASS: V3 static research dataset and shared assets');
+
+for (const page of [...mainRoutes,'blog/index.html',...posts.map(name=>'blog/'+name.slice(0,-3)+'/index.html'),'404.html']) {const html=await readFile(path.join(dist,page),'utf8');assert(html.includes('/assets/v3/theme.js'),page+' theme boot missing');assert(html.includes('id="theme-preference"'),page+' theme selector missing');}
+console.log('PASS: theme boot and selector present on all public routes and 404');
