@@ -20,3 +20,6 @@
 
 /* Keep plot viewport independent of its intrinsic SVG aspect ratio. */
 .v3-home .decision-section .instrument #scene{display:block;width:100%;max-width:none;min-width:0;overflow:hidden}.v3-home .decision-section .instrument #scene svg{display:block;width:100%;max-width:none;min-width:0;aspect-ratio:auto;box-sizing:border-box}
+
+/* Give the trace more vertical room; keep the overall hero untouched. */
+.v3-home .decision-section .instrument #scene svg{height:clamp(205px,26vh,255px);margin-top:5px}.v3-home .decision-section .instrument{padding-top:14px;padding-bottom:14px}.decision-section .instrument-head{padding-bottom:7px}.decision-section .controls{margin-top:5px}.decision-section .instrument .actions{margin-bottom:8px}.decision-section .instrument .readout{padding-top:8px}.decision-section .instrument .readout #stage-desc{min-height:0}.decision-section .trace-caption{padding-bottom:3px}.decision-section .stage-segments{margin-bottom:3px}@media(min-width:901px) and (max-height:800px){.v3-home .decision-section .instrument #scene svg{height:200px}}@media(max-width:900px){.v3-home .decision-section .instrument #scene svg{height:220px}}@media(max-width:520px){.v3-home .decision-section .instrument #scene svg{height:190px}}
