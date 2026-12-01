@@ -6,6 +6,25 @@ const scenarios=[{p:[100,102,101,105,104,108,107,110,112,111,115,118,117,121,124
 let step=0,k=0;
 const scenarioNames=['Successful paper trade','Losing paper trade','Rejected signal','Invalid execution quote'],groups=['OBSERVE','OBSERVE','ANALYZE','ANALYZE','DECIDE','DECIDE','DECIDE','DECIDE','EXECUTE','EXECUTE','LEARN'];
 const scenarioButtons=[...$('scenario').querySelectorAll('[role=radio]')],stageButtons=[...$('stage').querySelectorAll('button')];
+
+// Independent educational pattern example; never used to calculate scenario outcomes.
+const patternCandles=[{"close":120,"open":120.1,"high":120.25,"low":119.85},{"close":117,"open":117.1,"high":117.25,"low":116.85},{"close":114,"open":114.1,"high":114.25,"low":113.85},{"close":111,"open":111.1,"high":111.25,"low":110.85},{"close":107,"open":107.1,"high":107.25,"low":106.85},{"close":103,"open":103.1,"high":103.25,"low":102.85},{"close":100,"open":100.1,"high":100.25,"low":99.85},{"close":103,"open":103.1,"high":103.25,"low":102.85},{"close":106,"open":106.1,"high":106.25,"low":105.85},{"close":109,"open":109.1,"high":109.25,"low":108.85},{"close":110,"open":110.1,"high":110.25,"low":109.85},{"close":109,"open":109.1,"high":109.25,"low":108.85},{"close":107,"open":107.1,"high":107.25,"low":106.85},{"close":105,"open":105.1,"high":105.25,"low":104.85},{"close":103,"open":103.1,"high":103.25,"low":102.85},{"close":101,"open":101.1,"high":101.25,"low":100.85},{"close":100,"open":100.1,"high":100.25,"low":99.85},{"close":102,"open":102.1,"high":102.25,"low":101.85},{"close":104,"open":104.1,"high":104.25,"low":103.85},{"close":106,"open":106.1,"high":106.25,"low":105.85},{"close":108,"open":108.1,"high":108.25,"low":107.85},{"close":110,"open":110.1,"high":110.25,"low":109.85},{"close":111,"open":111.1,"high":111.25,"low":110.85},{"close":112,"open":111.3,"high":112.15,"low":111.14999999999999}];
+const patternNotes={3:'Two similar pivot lows form a potential W-shaped structure. The neckline is the intervening high.',4:'A bullish rebound or neckline breakout can qualify the structure for pattern evaluation. A pattern is not an order.',5:'The engine also checks bullish momentum, price relative to VWAP and EMA alignment before a Double Bottom candidate can proceed.'};
+function patternChart(width,height,step){
+const l=34,r=width-18,t=18,b=height-27,px=i=>l+i*(r-l)/(patternCandles.length-1),py=v=>b-(v-95)*(b-t)/30;
+const count=step===3?19:step===4?22:24,neck=110.25,a=6,z=16;
+let out='';
+for(const tick of [95,105,115,125])out+='<path d="M'+l+' '+py(tick)+'H'+r+'" stroke="#45615e" stroke-dasharray="3 5"/><text x="26" y="'+(py(tick)+4)+'" text-anchor="end" fill="#bed2c9" font-size="12">'+tick+'</text>';
+out+='<polyline points="'+patternCandles.map((c,i)=>px(i)+','+py(c.close)).join(' ')+'" fill="none" stroke="#8ce0c4" stroke-opacity=".25" stroke-dasharray="3 5"/>';
+const bar=Math.max(2,Math.min(10,(r-l)/patternCandles.length*.55));
+patternCandles.slice(0,count).forEach((c,i)=>{const color=c.close>=c.open?'#7fe3c0':'#f1a095';out+='<path d="M'+px(i)+' '+py(c.high)+'V'+py(c.low)+'" stroke="'+color+'" opacity=".7"/><rect x="'+(px(i)-bar/2)+'" y="'+Math.min(py(c.open),py(c.close))+'" width="'+bar+'" height="'+Math.max(2,Math.abs(py(c.close)-py(c.open)))+'" fill="'+color+'" opacity=".55"/>';if(i){const prev=patternCandles[i-1];out+='<path d="M'+px(i-1)+' '+py(prev.close)+'L'+px(i)+' '+py(c.close)+'" fill="none" stroke="'+(c.close>=prev.close?'#7fe3c0':'#f1a095')+'" stroke-width="2.5"/>'}});
+const label=(i,v,text,below=false)=>{const x=px(i),y=py(v),ly=below?Math.min(height-6,y+23):Math.max(12,y-12);return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#142c2e" stroke="#e6c17d" stroke-width="2"/><text x="'+Math.max(42,Math.min(width-42,x))+'" y="'+ly+'" text-anchor="middle" fill="#e6c17d" font-size="12" font-weight="600" stroke="#142c2e" stroke-width="3" paint-order="stroke">'+text+'</text>'};
+out+='<path d="M'+px(a)+' '+py(100)+'H'+px(z)+'" stroke="#7fe3c0" stroke-dasharray="4 4" opacity=".7"/><path d="M'+px(a)+' '+py(neck)+'H'+r+'" stroke="#e6c17d" stroke-dasharray="5 4"/><text x="'+(px(a)+3)+'" y="'+(py(neck)-7)+'" fill="#e6c17d" font-size="12" stroke="#142c2e" stroke-width="3" paint-order="stroke">Neckline</text>';
+out+=label(a,100,'Bottom 1',true)+label(z,100,'Bottom 2',true);
+if(step>=4)out+=label(21,110,'Breakout');
+return out;
+}
+
 function render(){const s=scenarios[k];step=Math.min(step,s.end);const stop=step===s.end&&k>=2;
 $('count').textContent=String(step+1).padStart(2,'0')+' / '+(s.end+1);
 $('stage-group').textContent=groups[step];$('stage-title').textContent=stages[step];
@@ -23,7 +42,11 @@ const marker=(px,py,label,color,below=false)=>{const ty=below?Math.min(height-8,
 if(step>=4&&step<9&&n>7)shapes+=marker(x(7),y(s.p[7]),'Candidate','#e6c17d');
 if(step>=9&&k<2){shapes+='<path d="M'+x(7)+' '+y(110)+'H'+right+' M'+x(7)+' '+y(103)+'H'+right+'" stroke="#f1a095" stroke-dasharray="5 4" opacity=".7"/>';shapes+=marker(x(7),y(110),'Entry','#7fe3c0');const exitIndex=k===0?15:11;if(n>exitIndex)shapes+=marker(x(exitIndex),y(s.p[exitIndex]),'Exit',k===0?'#7fe3c0':'#f1a095',k===1);shapes+='<text x="'+Math.min(right-4,x(7)+8)+'" y="'+Math.min(height-7,y(103)+16)+'" font-size="12" font-weight="600" fill="#f1a095" stroke="#142c2e" stroke-width="4" paint-order="stroke">Protection</text>'}
 if(stop){let sx=x(n-1);shapes+='<path d="M'+sx+' 12V'+bottom+'" stroke="#f1a095" stroke-width="2" stroke-dasharray="6 5"/><text x="'+(sx+9)+'" y="20" fill="#ffb4a5" font-size="13" font-weight="600">STOP</text><circle cx="'+sx+'" cy="'+y(s.p[n-1])+'" r="7" fill="#f1a095"/>'}
-$('scene').innerHTML='<svg viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="none" role="img" aria-label="Synthetic '+stages[step]+' visualization, '+scenarioNames[k]+'">'+shapes+'</svg>';
+const patternStage=step>=3&&step<=5;
+$('pattern-context').textContent=patternStage?'Double Bottom · separate synthetic pattern example':'Synthetic decision trace';
+$('pattern-note').textContent=patternStage?patternNotes[step]:'';
+if(patternStage)shapes=patternChart(width,height,step);
+$('scene').innerHTML='<svg viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="none" role="img" aria-label="Synthetic '+(patternStage?'Double Bottom educational example':stages[step]+' visualization, '+scenarioNames[k])+'">'+shapes+'</svg>';
 }
 if(window.ResizeObserver){let lastWidth=0,lastHeight=0;const observer=new ResizeObserver(()=>{const scene=$('scene'),svg=scene.querySelector('svg'),w=Math.round(svg?.getBoundingClientRect().width||scene.clientWidth),h=Math.round(svg?.getBoundingClientRect().height||0);if(w>0&&h>0&&(w!==lastWidth||h!==lastHeight)){lastWidth=w;lastHeight=h;render()}});observer.observe($('scene'))}else window.addEventListener('resize',render);
 function choose(i,focus){k=i;step=0;render();if(focus)scenarioButtons[k].focus()}
