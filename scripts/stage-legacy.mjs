@@ -1,7 +1,7 @@
 /**
  * Incremental Astro migration: stage the existing static site into Astro's public folder.
  * Intentionally copy an explicit allowlist, never the whole repository or .env files.
- * Astro builds the new Markdown blog; the current nine HTML routes remain byte-identical.
+ * Astro builds the new Markdown blog; the legacy HTML routes and roadmap are copied into the build.
  */
 import { cp, copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -18,6 +18,8 @@ await mkdir(publicDir, { recursive: true });
 for (const name of legacyFiles) {
   await copyFile(path.join(root, name), path.join(publicDir, name));
 }
+await mkdir(path.join(publicDir, 'roadmap'), { recursive: true });
+await copyFile(path.join(root, 'roadmap/index.html'), path.join(publicDir, 'roadmap/index.html'));
 await cp(path.join(root, 'assets'), path.join(publicDir, 'assets'), { recursive: true });
 await copyFile(path.join(root, 'favicon.svg'), path.join(publicDir, 'favicon.svg'));
 
@@ -30,7 +32,7 @@ for (const name of posts) {
 }
 const sitePaths = [
   '/', ...legacyFiles.filter(name => name.endsWith('.html') && name !== 'index.html' && name !== '404.html').map(name => '/' + name),
-  '/blog/', ...published.map(name => '/blog/' + name.slice(0, -3) + '/')
+  '/roadmap/', '/blog/', ...published.map(name => '/blog/' + name.slice(0, -3) + '/')
 ];
 const escapeXml = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const sitemap = [
