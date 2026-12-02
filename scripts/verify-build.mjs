@@ -14,7 +14,7 @@ const mainRoutes = [
   'architecture.html','research.html','research-case-study.html',
   'developers.html','contact.html'
 ];
-const shared = ['styles.css','details.css','showcase.css','docs.css','site.js','favicon.svg','assets/tradestack-logo.webp','robots.txt','_headers','blog.css','sitemap.xml','rss.xml','blog/index.html'];
+const shared = ['roadmap/index.html','assets/v3/roadmap.css','styles.css','details.css','showcase.css','docs.css','site.js','favicon.svg','assets/tradestack-logo.webp','robots.txt','_headers','blog.css','sitemap.xml','rss.xml','blog/index.html'];
 const posts = [];
 for (const name of (await readdir(path.join(root, 'src/content/blog'))).filter(name => name.endsWith('.md'))) {
   const source = await readFile(path.join(root, 'src/content/blog', name), 'utf8');
@@ -42,7 +42,7 @@ for (const md of posts) {
   assert(page.includes('tradestack-logo.webp'), 'Brand absent: ' + slug);
   assert(page.includes('rel="canonical"'), 'Article canonical URL missing: ' + slug);
 }
-for (const file of [...mainRoutes,'blog/index.html',...posts.map(name=>'blog/'+name.slice(0,-3)+'/index.html')]) {
+for (const file of [...mainRoutes,'roadmap/index.html','blog/index.html',...posts.map(name=>'blog/'+name.slice(0,-3)+'/index.html')]) {
   const html = await readFile(path.join(dist,file),'utf8');
   assert(html.includes('href="/blog/"'), 'Journal link missing on ' + file);
   for (const [,uri] of html.matchAll(/\b(?:src|href)="(\/[^"#?]+)"/g)) {
@@ -66,5 +66,17 @@ assert.equal(snapshot.signals.unique_exact_matches,snapshot.summary.trades);
 for(const name of ['tokens.css','editorial.css','homepage.css','instrument.js']) assert((await stat(path.join(dist,'assets/v3',name))).isFile());
 console.log('PASS: V3 static research dataset and shared assets');
 
-for (const page of [...mainRoutes,'blog/index.html',...posts.map(name=>'blog/'+name.slice(0,-3)+'/index.html'),'404.html']) {const html=await readFile(path.join(dist,page),'utf8');assert(html.includes('/assets/v3/theme.js'),page+' theme boot missing');assert(html.includes('id="theme-preference"'),page+' theme selector missing');}
+for (const page of [...mainRoutes,'roadmap/index.html','blog/index.html',...posts.map(name=>'blog/'+name.slice(0,-3)+'/index.html'),'404.html']) {const html=await readFile(path.join(dist,page),'utf8');assert(html.includes('/assets/v3/theme.js'),page+' theme boot missing');assert(html.includes('id="theme-preference"'),page+' theme selector missing');}
 console.log('PASS: theme boot and selector present on all public routes and 404');
+
+const roadmap = await readFile(path.join(dist,'roadmap/index.html'),'utf8');
+const home = await readFile(path.join(dist,'index.html'),'utf8');
+assert(sitemap.includes('https://tradestacks.dev/roadmap/'), 'Roadmap missing from sitemap');
+assert(home.includes('href="/roadmap/"'), 'Home roadmap link missing');
+assert(!home.includes('class="rm-card"'), 'Detailed roadmap leaked into homepage');
+assert(roadmap.includes('class="rm-focus"'), 'Next release focus missing');
+assert(roadmap.includes('class="rm-release rm-history"'), 'Development history missing');
+assert.equal((roadmap.match(/class="rm-history-list"/g)||[]).length,1);
+assert(!roadmap.includes('data-rm-tab'), 'Old tab navigation remains');
+assert.deepEqual([...roadmap.matchAll(/github\.com\/vishaldkale01\/tradestacks-website\/issues\/(\d+)/g)].map(m=>Number(m[1])).sort((a,b)=>a-b),Array.from({length:18},(_,i)=>i+13));
+console.log('PASS: compact homepage, dedicated roadmap route and issue coverage');
