@@ -14,7 +14,7 @@ const mainRoutes = [
   'architecture.html','research.html','research-case-study.html',
   'developers.html','contact.html'
 ];
-const shared = ['roadmap/index.html','assets/v3/roadmap.css','assets/v3/roadmap.js','styles.css','details.css','showcase.css','docs.css','site.js','favicon.svg','assets/tradestack-logo.webp','robots.txt','_headers','blog.css','sitemap.xml','rss.xml','blog/index.html'];
+const shared = ['roadmap/index.html','assets/v3/roadmap.css','styles.css','details.css','showcase.css','docs.css','site.js','favicon.svg','assets/tradestack-logo.webp','robots.txt','_headers','blog.css','sitemap.xml','rss.xml','blog/index.html'];
 const posts = [];
 for (const name of (await readdir(path.join(root, 'src/content/blog'))).filter(name => name.endsWith('.md'))) {
   const source = await readFile(path.join(root, 'src/content/blog', name), 'utf8');
@@ -74,6 +74,9 @@ const home = await readFile(path.join(dist,'index.html'),'utf8');
 assert(sitemap.includes('https://tradestacks.dev/roadmap/'), 'Roadmap missing from sitemap');
 assert(home.includes('href="/roadmap/"'), 'Home roadmap link missing');
 assert(!home.includes('class="rm-card"'), 'Detailed roadmap leaked into homepage');
-assert.equal((roadmap.match(/class="rm-card"/g)||[]).length,15);
+assert(roadmap.includes('class="rm-focus"'), 'Next release focus missing');
+assert(roadmap.includes('class="rm-release rm-history"'), 'Development history missing');
+assert.equal((roadmap.match(/class="rm-history-list"/g)||[]).length,1);
+assert(!roadmap.includes('data-rm-tab'), 'Old tab navigation remains');
 assert.deepEqual([...roadmap.matchAll(/github\.com\/vishaldkale01\/tradestacks-website\/issues\/(\d+)/g)].map(m=>Number(m[1])).sort((a,b)=>a-b),Array.from({length:18},(_,i)=>i+13));
 console.log('PASS: compact homepage, dedicated roadmap route and issue coverage');
