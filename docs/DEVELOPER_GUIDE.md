@@ -9,10 +9,10 @@
 | Component | Repository | Visibility | Purpose |
 | --- | --- | --- | --- |
 | Marketing site | `vishaldkale01/tradestacks-website` | Public | Static Cloudflare Pages presentation |
-| Trading engine | `vishaldkale01/algo-execution-service` | Private | Python 3.12 FastAPI, market analysis, risk, paper execution and historical replay |
+| Trading engine | [`vishaldkale01/tradestack-algo-engine`](https://github.com/vishaldkale01/tradestack-algo-engine) | Public (Apache-2.0) | Python 3.12 FastAPI, market analysis, risk, paper execution and historical replay |
 | Gateway & dashboard | [`vishaldkale01/upstox_api_integration`](https://github.com/vishaldkale01/upstox_api_integration) | Public | Node.js 22+ Express, Upstox OAuth, paper-session controls, MongoDB history |
 
-The Python repository has a **separate licensing/release process**; this website does not imply it is open source. Do not mirror or expose private sources without an audited release.
+The public Python engine is a sanitized release under Apache License 2.0. Private development, credentials, recordings and unreviewed history remain private. Follow the engine's [public release policy](https://github.com/vishaldkale01/tradestack-algo-engine/blob/main/PUBLIC_RELEASE.md).
 
 ## Scope
 
@@ -39,9 +39,11 @@ The current gateway explicitly **rejects direct live order placement/modificatio
 
 ## Developer quick start — local only
 
-Python engine (requires access to its private repository):
+Python engine (public source, local paper research only):
 
 ```bash
+git clone https://github.com/vishaldkale01/tradestack-algo-engine.git
+cd tradestack-algo-engine
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt

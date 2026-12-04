@@ -51,11 +51,11 @@ Hero, platform, approach, research methodology, architecture, roadmap, FAQ and c
 
 The console illustration is a static conceptual mockup, **not actual market data**. The reported strategy/filter counts reflect the engine README's documented structure, and should be kept in sync as that code changes.
 
-The website source is public. The engine and gateway have separate access and licensing.
+The website source is public. The [Python trading engine](https://github.com/vishaldkale01/tradestack-algo-engine) (Apache License 2.0) and [Node.js gateway](https://github.com/vishaldkale01/upstox_api_integration) are separate public repositories.
 
 ## Project sources and public positioning
 
-Website content was reviewed against the `algo-execution-service` Python project (private) and `upstox_api_integration` Node.js/Upstox gateway (public). The website does not expose private repository contents, trading credentials or customer information. Historical replay is implemented but not claimed fully validated. The restricted gateway explicitly disables public live orders.
+Website content was reviewed against the Python engine (sanitized public release: [`tradestack-algo-engine`](https://github.com/vishaldkale01/tradestack-algo-engine)) and `upstox_api_integration` Node.js/Upstox gateway (public). The website does not expose private repository contents, trading credentials or customer information. Historical replay is implemented but not claimed fully validated. The restricted gateway explicitly disables public live orders.
 
 ## Public pages and contact links
 
@@ -68,6 +68,7 @@ Website content was reviewed against the `algo-execution-service` Python project
 Official links supplied for this site:
 - LinkedIn: https://www.linkedin.com/in/algodev01/
 - YouTube: https://www.youtube.com/@tradeStack01
+- GitHub trading engine repository: https://github.com/vishaldkale01/tradestack-algo-engine
 - GitHub website repository: https://github.com/vishaldkale01/tradestacks-website
 
 These links are user-provided/owned project destinations; there is no public email address or subscription form.
@@ -97,7 +98,7 @@ Source-grounded developer documentation is available on the website at `/develop
 
 ### Deployment / public safety
 
-Changes on `design/premium-launch-redesign` are in PR #1 until approved and merged. Merge triggers Cloudflare Pages production deployment to `tradestacks.dev`. The website makes no requests to broker, Redis, MongoDB or the engine. No live-order credentials, account identifiers, recorded ticks or private repository data are shipped.
+Merging approved changes into `main` triggers Cloudflare Pages production deployment to `tradestacks.dev`. The website makes no requests to broker, Redis, MongoDB or the engine. No live-order credentials, account identifiers, recorded ticks or private repository data are shipped.
 
 ## Product roadmap: single account now, multi-user research later
 
