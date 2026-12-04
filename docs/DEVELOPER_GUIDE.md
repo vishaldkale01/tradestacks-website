@@ -2,17 +2,17 @@
 
 **Status:** public architecture documentation for an independent, currently paper-only research system.  
 **Reviewed:** 2026-11-19 against the connected engine/gateway repositories.  
-**Not provided:** broker credentials, live order facilities, private repository content, real account data, recordings or guaranteed profits.
+**Not provided:** broker credentials, live order facilities, private development history, real account data, recordings or guaranteed profits.
 
 ## Repositories and access
 
 | Component | Repository | Visibility | Purpose |
 | --- | --- | --- | --- |
-| Marketing site | `vishaldkale01/tradestacks-website` | Public | Static Cloudflare Pages presentation |
-| Trading engine | `vishaldkale01/algo-execution-service` | Private | Python 3.12 FastAPI, market analysis, risk, paper execution and historical replay |
+| Marketing site | [`vishaldkale01/tradestacks-website`](https://github.com/vishaldkale01/tradestacks-website) | Public | Static Cloudflare Pages presentation |
+| Trading engine | [`vishaldkale01/tradestack-algo-engine`](https://github.com/vishaldkale01/tradestack-algo-engine) | Public (Apache-2.0) | Python 3.12 FastAPI, market analysis, risk, paper execution and historical replay |
 | Gateway & dashboard | [`vishaldkale01/upstox_api_integration`](https://github.com/vishaldkale01/upstox_api_integration) | Public | Node.js 22+ Express, Upstox OAuth, paper-session controls, MongoDB history |
 
-The Python repository has a **separate licensing/release process**; this website does not imply it is open source. Do not mirror or expose private sources without an audited release.
+The public engine repository (`vishaldkale01/tradestack-algo-engine`) contains a sanitized history published under Apache License 2.0 from private development (`algo-execution-service`). Do not mirror or expose unreviewed private branches, secrets, logs, third-party reference PDFs, or market recordings.
 
 ## Scope
 
@@ -39,9 +39,11 @@ The current gateway explicitly **rejects direct live order placement/modificatio
 
 ## Developer quick start — local only
 
-Python engine (requires access to its private repository):
+Python engine (public Apache-2.0 release):
 
 ```bash
+git clone https://github.com/vishaldkale01/tradestack-algo-engine.git
+cd tradestack-algo-engine
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
