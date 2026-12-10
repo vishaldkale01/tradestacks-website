@@ -1,6 +1,6 @@
 # Issue #38 — local build and browser verification
 
-Date: 10 December 2026 (Asia/Kolkata). Base commit: `3f31093`. Candidate: local uncommitted positioning, contribution, build-documentation and LinkedIn changes, plus the toolchain, accessibility and audit updates described below. No deployment or merge was performed.
+Date: 10 December 2026 (Asia/Kolkata). Base commit: `3f31093`. Candidate: draft PR #39, including positioning, contribution, build-documentation and LinkedIn changes, plus the toolchain, accessibility and audit updates described below. Earlier pushes triggered automatic Cloudflare branch previews; no production release or merge was initiated. The review follow-up uses the Cloudflare-specific `[CF-Pages-Skip]` commit prefix to prevent another preview while GitHub Actions runs.
 
 ## Build
 
@@ -66,4 +66,19 @@ Local generated evidence is in `evidence/theme-audit/` (ignored by Git):
 - `workspace-contrast.json`: checks of the changed status/footer colors in light, blue, dark and black workspace themes.
 - `dataset-integrity.json`: SHA-256 evidence that the datasets are byte-for-byte unchanged.
 
-This was Chromium coverage, not cross-browser certification, screen-reader testing or a performance audit. Dataset publication approval and post-deployment verification remain separate gates. The dataset was not modified, and nothing was deployed.
+This browser suite covers Chromium, not cross-browser certification or screen-reader testing. A separate CI performance smoke result is recorded below. Dataset publication approval and authorized production verification remain separate gates. Both dataset files remain byte-for-byte unchanged from the base commit.
+
+## Final review follow-up
+
+The independent standards and issue-scope source reviews found no blocking code defects. A separate metadata check found missing Open Graph tags on `/roadmap/`; the follow-up adds title, description, image, type and canonical sharing URL without changing roadmap milestones.
+
+- **#28 — metadata and links:** local output checks cover canonical URLs, descriptions and Open Graph title/description/image on all 15 indexable routes. The build also verifies internal file links, sitemap and RSS. HTTP HEAD checks returned 200 for `https://tradestacks.dev` and the public website, engine and gateway GitHub repositories on 10 December 2026. The supplied LinkedIn destination remains `https://www.linkedin.com/company/tradestacks`. Production social-card rendering and indexing remain release checks, not claims established by local metadata inspection.
+- **#29 — quality:** build and the 96-render/26-functional-check Chromium suite are rerun for this follow-up. The preceding [CI browser run](https://github.com/vishaldkale01/tradestacks-website/actions/runs/48599933877) contains a reviewed Lighthouse 13.8.0 mobile homepage report: performance 92, accessibility 100, best practices 100, SEO 100; LCP 1.8 s, CLS 0.035, total blocking time 320 ms. This is one local-server lab sample, not field performance or an enforced budget. The Lighthouse step is advisory (`continue-on-error`); workflow success alone does not establish a performance pass. Performance budgets and screen-reader coverage remain tracked by #29.
+- **#30 — roadmap:** reviewed the current issue and retained the existing delivered, validation, planned and exploratory distinctions and all linked issue milestones. Build verification checks roadmap navigation, disclosure structure and links to #13–#30. Runtime capability/status reconciliation and deployed-state verification remain #30 follow-ups; this PR does not claim to close them.
+- **#13 — instrument:** existing scenario switching, keyboard controls, reset and no-JavaScript fallback remain covered by the browser suite.
+
+### Remaining announcement gates
+
+Dataset provenance/publication approval is still unresolved. In particular, `dashboard-history.json` contains individual trade rows; unchanged bytes do not establish compliance with #38's no-raw-trading-records release gate. Do not treat the dataset as approved or announce readiness on the strength of these code checks. No dataset or engine behavior was changed.
+
+Production configuration, deployed commit, production links and social sharing must be verified only after a separately authorized release. PR #39 remains a draft and references, rather than closes, #38.
