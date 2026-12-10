@@ -17,3 +17,7 @@ public/_headers
 public/sitemap.xml
 public/favicon.svg
 public/assets/
+public/roadmap/
+
+# Browser evidence is generated locally and uploaded by CI.
+evidence/theme-audit/
