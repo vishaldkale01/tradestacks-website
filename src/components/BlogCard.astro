@@ -10,6 +10,6 @@ const date = post.data.published.toLocaleDateString('en-IN', { day:'numeric', mo
   <p>{post.data.description}</p>
   <div class="journal-card-bottom">
     <div class="journal-tags">{post.data.tags.slice(0,3).map(tag => <span>{tag}</span>)}</div>
-    <a class="journal-read-link" href={'/blog/' + post.id + '/'} aria-label={'Read ' + post.data.title}>Read article ↗</a>
+    <a class="journal-read-link" href={'/blog/' + post.id + '/'} aria-label={'Read article: ' + post.data.title}>Read article <span aria-hidden="true">↗</span></a>
   </div>
 </article>

@@ -3,9 +3,9 @@
 </head><body><a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header" id="top">
     <div class="container nav-shell">
-      <a class="brand" href="/" aria-label="TradeStack homepage">
+      <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true"><img src="/assets/tradestack-logo.webp" width="43" height="43" alt="" decoding="async"></span>
-        <span class="brand-name">trade<span>stack</span><i>.</i><small>RESEARCH ENGINEERING</small></span>
+        <span class="brand-name">trade<span>stack</span><i>.</i><small>SYSTEMS ENGINEERING</small></span>
       </a>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="/platform.html">Platform</a>
@@ -34,6 +34,7 @@
 <a href="#verification">Tests &amp; replay</a>
 <a href="#security">Security boundary</a>
 <a href="#source-material">Sources &amp; limitations</a>
+<a href="#contributing">Contribute</a>
 </aside>
 <div class="docs-main">
 <section class="docs-chapter" id="overview"><span class="section-overline">01 / SYSTEM OVERVIEW</span><h2>Two services.<br><span>A traceable paper workflow.</span></h2><p>The trading engine ingests live market data and generates rule-based decisions. The gateway authenticates configured Upstox accounts and provides controls, history, and analytics. Redis coordinates ephemeral state and commands; MongoDB stores historical account records; Parquet files hold recorded market events.</p>
@@ -55,7 +56,7 @@
 <div><strong>Signal record</strong><p><code>signal_id</code>, <code>timestamp</code>, <code>session_id</code>, <code>signal_data</code>, <code>analysis</code>, <code>indicators</code>, <code>status</code> and <code>rejection_reason</code>. Link to trades using the recorded entry signal identifier and compatible ID conversion.</p></div>
 <div><strong>Recorded session</strong><p>A manifest can carry <code>session_start</code>, <code>effective_config_snapshot</code>, <code>option_chain_snapshot</code>, <code>decision</code> and <code>session_stop</code>. Recorder metadata indicates completeness and dropped events. Invalid or incomplete sessions must not be assumed replay-valid.</p></div></div>
 <div class="docs-code-label">Example only — synthetic trade shape, no account data</div>
-<pre class="docs-code"><code>{
+<pre class="docs-code" tabindex="0"><code>{
   "mode": "PAPER",
   "strategy_version": "strategy-v2026.10.15",
   "status": "CLOSED",
@@ -65,9 +66,9 @@
 }</code></pre>
 <p class="docs-muted">The null amount is intentional: this page never invents a trade result.</p></section>
 
-<section class="docs-chapter" id="operations"><span class="section-overline">04 / DEVELOPMENT SETUP</span><h2>Local development boundaries.</h2><p>These commands are based on each repository's setup guide. You need authorized access to the Python repository, an Upstox developer application, and independently configured MongoDB/Redis services. No secrets or account data are included here.</p>
+<section class="docs-chapter" id="operations"><span class="section-overline">04 / DEVELOPMENT SETUP</span><h2>Local development boundaries.</h2><p>These commands are based on each repository's setup guide. The Python source is public. Running broker-connected paper research requires your own authorized Upstox developer application and independently configured MongoDB/Redis services. Website contributions require none of these backend services. No secrets or account data are included here.</p>
 <div class="docs-code-label">Python engine · local loopback</div>
-<pre class="docs-code"><code>git clone https://github.com/vishaldkale01/tradestack-algo-engine.git
+<pre class="docs-code" tabindex="0"><code>git clone https://github.com/vishaldkale01/tradestack-algo-engine.git
 cd tradestack-algo-engine
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -76,7 +77,7 @@ cp .env.example .env
 # Configure local secrets, MongoDB and Redis in .env
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000</code></pre>
 <div class="docs-code-label">Node.js gateway · separate checkout</div>
-<pre class="docs-code"><code>git clone https://github.com/vishaldkale01/upstox_api_integration.git
+<pre class="docs-code" tabindex="0"><code>git clone https://github.com/vishaldkale01/upstox_api_integration.git
 cd upstox_api_integration
 npm ci
 cp .env.example .env
@@ -86,12 +87,12 @@ npm start</code></pre>
 
 <section class="docs-chapter" id="verification"><span class="section-overline">05 / VERIFY BEFORE CLAIMING</span><h2>Testing isn't the same<br><span>as trading profitability.</span></h2><p>Unit tests, integration checks and deterministic replay serve different purposes. Passing code tests does not establish production uptime, real-money execution readiness, or positive strategy expectancy.</p>
 <div class="docs-code-label">Python unit and research checks</div>
-<pre class="docs-code"><code>python -m pip install -r requirements-dev.txt
+<pre class="docs-code" tabindex="0"><code>python -m pip install -r requirements-dev.txt
 python -m pytest tests/ -v
 python scripts/run_session_backtest.py --help
 python scripts/run_session_backtest.py --list-dates</code></pre>
 <div class="docs-code-label">Node.js gateway and browser smoke checks</div>
-<pre class="docs-code"><code>npm test
+<pre class="docs-code" tabindex="0"><code>npm test
 npx playwright install chromium
 npm run test:browser</code></pre>
 <div class="docs-spec"><div><strong>Recorded replay acceptance</strong><p>Confirm session start and stop events, complete recorder metadata, zero dropped events, available warmup/chain context, time-aligned input events and documented fill/fee assumptions. Replay must not silently treat missing context as validated results.</p></div><div><strong>Reporting acceptance</strong><p>Distinguish gross from net P&amp;L, classify exit reasons correctly, show brokerage estimates, disclose sample and session completeness, and explain any mismatch between paper and replay execution.</p></div></div>
@@ -105,6 +106,7 @@ npm run test:browser</code></pre>
 
 <section class="docs-chapter" id="source-material"><span class="section-overline">07 / SOURCE &amp; SCOPE</span><h2>What these docs verify.</h2><p>Reviewed source files and README/setup guides from the connected Python engine and Node gateway as of 19 November 2026. The gateway and sanitized Python engine repositories are public; the engine is released under Apache License 2.0. Runtime secrets, private development history and market recordings remain private.</p><p>Current exceptions: live broker execution is not exposed through the public gateway, research replay has known parity/fidelity limitations, and an optional AI validator is not enabled by default. Public documentation is not an independent security audit or runtime certification.</p>
 <div class="docs-pointers"><a href="https://github.com/vishaldkale01/tradestack-algo-engine" target="_blank" rel="noopener noreferrer">Public engine source ↗</a><a href="https://github.com/vishaldkale01/upstox_api_integration" target="_blank" rel="noopener noreferrer">Public gateway source ↗</a><a href="/contact.html">Community &amp; feedback ↗</a></div></section>
-</div></div></section></main><footer class="site-footer"><div class="container"><div class="footer-main"><div><a class="footer-wordmark" href="#top"><img class="footer-logo" src="/assets/tradestack-logo.webp" width="34" height="34" loading="lazy" alt="">trade<span>stack</span><b>.</b></a><p>Research. Replay. Refine.<br>Independent algo-trading engineering.</p></div><div class="footer-links"><a href="/platform.html">Platform</a><a href="/trading-engine.html">Engine</a><a href="/dashboard.html">Dashboard</a><a href="/architecture.html">Architecture</a><a href="/research.html">Research</a><a href="/roadmap/">Roadmap</a><a href="/contact.html">Contact</a><a href="/developers.html">Developers</a><a href="/blog/">Journal</a><a href="/research-case-study.html">Case study</a><a href="https://www.linkedin.com/in/algodev01/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.youtube.com/@tradeStack01" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://github.com/vishaldkale01/tradestack-algo-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div><p class="legal-copy">For education, software engineering and independent research. TradeStack is not a broker, investment advisor, or publicly available live-execution service. Simulated outcomes are not live-account returns. Derivatives trading involves substantial financial risk; past or simulated performance does not guarantee future results.</p><div class="footer-bottom"><span>© <span id="year">2026</span> TradeStack</span><span>Built for transparency · India</span><a href="#top">Back to top ↑</a></div></div></footer>
+<section class="docs-chapter" id="contributing"><span class="section-overline">08 / CONTRIBUTE</span><h2>Help build TradeStack.</h2><p>TradeStack is an independent open-source algorithmic trading and systems engineering initiative under active development. Documentation, reproducible bug reports and focused improvements are welcome.</p><p>For website copy, navigation or presentation, open an issue in the <a href="https://github.com/vishaldkale01/tradestacks-website/issues">website repository</a>. Include the page URL, expected behavior and reproduction steps. For engine behavior, use the <a href="https://github.com/vishaldkale01/tradestack-algo-engine/issues">engine repository</a> and follow its public release policy.</p><p>To contribute website code, fork the repository, create a branch, install dependencies, run <code>npm run dev</code>, then <code>npm run build</code>. Open a pull request linked to the issue with a description of the change and verification results. Keep credentials, account data and private recordings out of reports and patches.</p><div class="docs-pointers"><a href="https://github.com/vishaldkale01/tradestacks-website/blob/main/README.md">Website setup and build guide ↗</a><a href="https://github.com/vishaldkale01/tradestacks-website/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div></section>
+</div></div></section></main><footer class="site-footer"><div class="container"><div class="footer-main"><div><a class="footer-wordmark" href="#top"><img class="footer-logo" src="/assets/tradestack-logo.webp" width="34" height="34" loading="lazy" alt="">trade<span>stack</span><b>.</b></a><p>Research. Replay. Refine.<br>Algorithmic Trading &amp; Systems Engineering.</p></div><div class="footer-links"><a href="/platform.html">Platform</a><a href="/trading-engine.html">Engine</a><a href="/dashboard.html">Dashboard</a><a href="/architecture.html">Architecture</a><a href="/research.html">Research</a><a href="/roadmap/">Roadmap</a><a href="/contact.html">Contact</a><a href="/developers.html">Developers</a><a href="/blog/">Journal</a><a href="/research-case-study.html">Case study</a><a href="https://www.linkedin.com/company/tradestacks" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://www.youtube.com/@tradeStack01" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://github.com/vishaldkale01/tradestack-algo-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div><p class="legal-copy">For education, software engineering and independent research. TradeStack is not a broker, investment advisor, or publicly available live-execution service. Simulated outcomes are not live-account returns. Derivatives trading involves substantial financial risk; past or simulated performance does not guarantee future results.</p><div class="footer-bottom"><span>© <span id="year">2026</span> TradeStack</span><span>Built for transparency · India</span><a href="#top">Back to top ↑</a></div></div></footer>
   <script src="/site.js" defer></script>
 </body></html>

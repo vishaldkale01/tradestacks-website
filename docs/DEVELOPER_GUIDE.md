@@ -1,6 +1,6 @@
 # TradeStack — Developer guide
 
-**Status:** public architecture documentation for an independent, currently paper-only research system.  
+**Status:** public architecture documentation for TradeStack, an independent open-source Algorithmic Trading & Systems Engineering initiative under active development. The documented workflow is paper-only.
 **Reviewed:** 2026-11-19 against the connected engine/gateway repositories.  
 **Not provided:** broker credentials, live order facilities, private repository content, real account data, recordings or guaranteed profits.
 
@@ -13,6 +13,10 @@
 | Gateway & dashboard | [`vishaldkale01/upstox_api_integration`](https://github.com/vishaldkale01/upstox_api_integration) | Public | Node.js 22+ Express, Upstox OAuth, paper-session controls, MongoDB history |
 
 The public Python engine is a sanitized release under Apache License 2.0. Private development, credentials, recordings and unreviewed history remain private. Follow the engine's [public release policy](https://github.com/vishaldkale01/tradestack-algo-engine/blob/main/PUBLIC_RELEASE.md).
+
+## Contributing
+
+For website changes, follow the [contribution guide](../CONTRIBUTING.md) and [website setup instructions](../README.md). Website development requires no broker account or backend services. Report engine issues in the public engine repository and follow its release policy; access to source does not grant access to an operator account or private recordings.
 
 ## Scope
 

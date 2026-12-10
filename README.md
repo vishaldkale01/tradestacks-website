@@ -2,38 +2,58 @@
 
 The official static marketing and research website for [tradestacks.dev](https://tradestacks.dev).
 
-**Purpose:** Explain the TradeStack research platform, its paper-trading status, architecture, methodology and roadmap. The website **does not connect to the trading engine, broker, Redis, or MongoDB**. It intentionally displays no live-account or unverified profit claims.
+**Purpose:** Introduce TradeStack as an independent open-source initiative for **Algorithmic Trading & Systems Engineering**, under active development. Explain its paper-trading workflow, architecture, research limitations and roadmap. The website does not connect to the trading engine, broker, Redis or MongoDB.
 
-## Stack
+## Stack and source files
 
-- Semantic HTML5 and responsive CSS
-- Lightweight vanilla JavaScript (mobile navigation and copyright year)
-- Cloudflare Pages via GitHub integration
-- No Node build process, external dependencies, cookies or tracking scripts
+- Static HTML, responsive CSS and vanilla JavaScript for the main pages.
+- Astro 6 and Markdown content collections for the engineering journal.
+- Edit root HTML files and `roadmap/index.html` directly; edit journal content in `src/content/blog/` and its shared layout in `src/layouts/BlogLayout.astro`.
+- `scripts/stage-legacy.mjs` stages the existing pages and assets into `public/`. Astro generates `dist/`. Do not edit generated copies.
+- No backend credentials or services are needed to build or preview this website.
 
-## Run locally
+## Run locally and verify
 
-Run from the repository root:
+Use Node.js **22.12+** and npm **9.6.5+**. Check `node --version` and `npm --version` first.
 
 ```bash
-python3 -m http.server 8080
+npm install
+npm run dev
 ```
 
-Open <http://localhost:8080>.
+Open the local URL printed by Astro (normally `http://127.0.0.1:4321`). This repository currently has no committed lockfile, so `npm ci` is not supported and dependency resolution is not pinned.
 
-## Deploy
+```bash
+npm run build
+npm run preview
+```
 
-Production is connected to `main` in the Cloudflare Pages project `tradestacks-website`.
+The build stages the static pages, generates journal routes, RSS and the sitemap, then runs `scripts/verify-build.mjs`. It checks preserved HTML, required assets, internal file links, research aggregate reconciliation and theme controls. `npm run check:output` repeats those checks against an existing `dist/` build. These checks do not replace browser, accessibility or external-link verification.
 
-| Setting | Value |
+For visible changes, check the affected pages at 1440, 768 and 375 px in light and dark themes, including keyboard navigation. Preserve the homepage decision scenarios and no-JavaScript walkthrough.
+
+The npm scripts invoke Astro through Node directly to avoid Windows command-shim failures when checkout paths contain characters such as `&`. See [issue #38 verification](docs/ISSUE_38_VERIFICATION.md) for the local build and browser results, including accessibility fixes and regression coverage.
+
+## Deployment configuration
+
+The documented production target is Cloudflare Pages at `tradestacks.dev`, connected to `main`. Confirm the actual project settings before an authorized release:
+
+| Setting | Required value |
 | --- | --- |
-| Framework preset | None |
 | Production branch | `main` |
-| Build command | Leave blank |
-| Build output directory | `.` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | Repository root |
+| Runtime | Node.js 22.12+ and npm 9.6.5+ |
 | Custom domain | `tradestacks.dev` |
 
-Pull requests and other branches can generate preview deployments if enabled in Cloudflare.
+Do not publish the repository root as a substitute for the Astro output: generated journal routes, RSS and sitemap require the build. Local build and preview commands do not deploy. Merging to the connected production branch may trigger deployment; keep review and release authorization separate.
+
+See [publishing and deployment verification](docs/BLOG_PUBLISHING.md) for the release checks. These instructions describe the required configuration, not confirmation of the current Cloudflare settings.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for issue reporting, local setup, pull requests and the distinction between website and engine contributions.
 
 ## Editorial / security rules
 
@@ -66,7 +86,7 @@ Website content was reviewed against the Python engine (sanitized public release
 - `contact.html`: LinkedIn, YouTube and GitHub community links
 
 Official links supplied for this site:
-- LinkedIn: https://www.linkedin.com/in/algodev01/
+- LinkedIn: https://www.linkedin.com/company/tradestacks
 - YouTube: https://www.youtube.com/@tradeStack01
 - GitHub trading engine repository: https://github.com/vishaldkale01/tradestack-algo-engine
 - GitHub website repository: https://github.com/vishaldkale01/tradestacks-website
@@ -112,9 +132,9 @@ Merging approved changes into `main` triggers Cloudflare Pages production deploy
 This version adds a statically generated journal at `/blog/` using Astro 6 and Markdown content collections.
 
 - All nine existing HTML routes remain byte-identical in Astro's output; `scripts/stage-legacy.mjs` copies an explicit allowlist of root files into `public/` before each build.
-- Three source-grounded articles live in `src/content/blog/`.
+- Source-grounded articles live in `src/content/blog/`.
 - A shared Astro layout reuses the TradeStack logo, nav, footer and original stylesheet.
 - Articles generate `/rss.xml` and are included in the build-generated sitemap.
 - `npm run build` outputs `dist/` and runs static verification.
 
-See [Blog Publishing and Cloudflare migration](docs/BLOG_PUBLISHING.md). **Merging code does not change Cloudflare's current build settings**: after review/merge, switch Pages to `npm run build`, output `dist`, Node 22.12+ and redeploy. The public site continues to be independent of the private trading engine.
+See [Blog publishing and deployment verification](docs/BLOG_PUBLISHING.md). Deployment requires an authorized release and verification of the actual Cloudflare settings; the website remains independent of the trading engine.
