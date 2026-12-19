@@ -1,6 +1,6 @@
-// Set to /api/research only after confirming Workers Free and binding approved KV data.
 const PREVIEW_FEED = globalThis.location?.hostname.endsWith('.tradestacks-website.pages.dev');
-const RESEARCH_URL = PREVIEW_FEED ? '/api/research' : '';
+const PRODUCTION_FEED = ['tradestacks.dev', 'www.tradestacks.dev', 'tradestacks-website.pages.dev'].includes(globalThis.location?.hostname);
+const RESEARCH_URL = (PREVIEW_FEED || PRODUCTION_FEED) ? '/api/research' : '';
 let syntheticFeed = false;
 function validateResearch({schema, snapshot: d, history: h}) {
   const n = d.summary.trades;
