@@ -9,11 +9,12 @@ const data = process.argv[2] ? JSON.parse(await readFile(process.argv[2],'utf8')
   {schema:1,snapshot:await read('snapshot'),history:await read('dashboard-history')};
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
 try {
-  for (const width of [390,1440]) for (const path of ['/','/assets/v3/workspace/']) {
+  for (const width of [390,1440]) for (const path of ['/','/assets/v3/workspace/','/research.html']) {
     const viewport={width,height:844};
     const home = path === '/';
-    const result = home ? '#overview-data' : '#overview';
-    const status = home ? '#report-message' : '#message';
+    const research = path === '/research.html';
+    const result = research ? '#paper-report' : home ? '#overview-data' : '#overview';
+    const status = home || research ? '#report-message' : '#message';
     const plain = await browser.newPage({viewport,javaScriptEnabled:false});
     await plain.goto(base+path);
     assert.ok(await plain.locator('noscript a[href="/api/research"]').isVisible());
@@ -48,8 +49,25 @@ try {
     assert.equal(await page.locator('#export-snapshot').count(),0);
     await retry.click();
     await page.locator(result).waitFor();
-    if (home) {
-      assert.equal(await page.locator('.plot .net rect').count(),data.snapshot.sessions.length);
+    if (research) {
+      const {summary,metadata,sessions}=data.snapshot;
+      const money=n=>n.toLocaleString('en-IN',{style:'currency',currency:'INR'});
+      assert.equal(await page.locator('#net').innerText(),money(summary.net));
+      const values=await page.locator('#figures dd').allTextContents();
+      assert.deepEqual(values,[String(summary.trades),summary.wins+' / '+summary.losses,
+        (summary.win_rate*100).toFixed(2)+'%',summary.profit_factor?.toFixed(2) ?? 'Unavailable',
+        money(summary.gross),money(summary.charges),money(summary.drawdown)]);
+      assert.ok((await page.locator('#screening').innerText()).includes(metadata.excluded+' excluded'));
+      assert.equal(await page.locator('#days tr').count(),sessions.length);
+      assert.equal(await page.locator('#day').inputValue(),sessions.at(-1).date);
+      await page.locator('[data-series="net"]').click();
+      assert.equal(await page.locator('#series rect').count(),sessions.length);
+      await page.locator('#day').selectOption(sessions[0].date);
+      assert.equal(await page.locator('#day-value').innerText(),'Daily · '+money(sessions[0].net));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+    if (home || research) {
+      if (home) assert.equal(await page.locator('.plot .net rect').count(),data.snapshot.sessions.length);
       const download=page.waitForEvent('download');
       await page.locator('#export-snapshot').click();
       const file=await download;
@@ -64,6 +82,18 @@ try {
     assert.equal(calls,2);
     assert.deepEqual(archives,[]);
     console.log('PASS',width,path,'no JS, pending, unavailable, reload and current report');
+    if (research) {
+      await page.unroute('**/api/research');
+      const copy=structuredClone(data);
+      copy.history.cutoff=copy.snapshot.metadata.cutoff='2020-01-01T00:00:00Z';
+      await page.route('**/api/research',route=>route.fulfill({json:copy}));
+      await page.reload();
+      await page.locator('#as-of[data-stale]').waitFor();
+      copy.snapshot.summary.drawdown+=1;
+      await page.reload();
+      await retry.waitFor();
+      assert.ok(await page.locator(result).isHidden());
+    }
     await page.close();
   }
 } finally {
