@@ -38,12 +38,27 @@ for(const damage of [
 context.fetch=async()=>({ok:false});
 await assert.rejects(context.loadResearch('https://example.invalid/'),/unavailable/);
 console.log('PASS research feed and error cases');
-const production={AbortSignal,location:{hostname:'tradestacks.dev'},fetch:async path=>{
+const local={AbortSignal,location:{hostname:'localhost'},fetch:async path=>{
   assert.ok(path.startsWith('/assets/v3/research/'));
   return Response.json(JSON.parse(read(path.slice('/assets/v3/'.length))));
 }};
-runInNewContext(read('research-feed.js'),production);
-await production.loadResearch();
-assert.match(production.reportTime(h.cutoff),/^Archived/);
+runInNewContext(read('research-feed.js'),local);
+await local.loadResearch();
+assert.match(local.reportTime(h.cutoff),/^Archived/);
 if(d.metadata.status==='Synthetic test only') assert.match(context.reportTime(h.cutoff),/^Synthetic/);
-console.log('PASS Pages Function, preview mode and production archive isolation');
+for (const hostname of ['tradestacks.dev','www.tradestacks.dev','tradestacks-website.pages.dev']) {
+  const candidate=structuredClone(data);
+  const site={AbortSignal,location:{hostname},fetch:async path=>{
+    assert.equal(path,'/api/research');
+    return Response.json(candidate);
+  }};
+  runInNewContext(read('research-feed.js'),site);
+  if(d.metadata.status!=='Synthetic test only'){
+    const [live]=await site.loadResearch();
+    assert.equal(live.summary.trades,h.trades.length);
+    assert.doesNotMatch(site.reportTime(h.cutoff),/^Archived/);
+  }
+  candidate.snapshot.metadata.status='Synthetic test only';
+  await assert.rejects(site.loadResearch(),/Synthetic feed outside preview/);
+}
+console.log('PASS production feed, preview isolation and local archive');
