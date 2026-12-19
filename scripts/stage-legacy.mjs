@@ -3,7 +3,7 @@
  * Intentionally copy an explicit allowlist, never the whole repository or .env files.
  * Astro builds the new Markdown blog; the legacy HTML routes and roadmap are copied into the build.
  */
-import { cp, copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, rm, copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,6 +21,17 @@ for (const name of legacyFiles) {
 await mkdir(path.join(publicDir, 'roadmap'), { recursive: true });
 await copyFile(path.join(root, 'roadmap/index.html'), path.join(publicDir, 'roadmap/index.html'));
 await cp(path.join(root, 'assets'), path.join(publicDir, 'assets'), { recursive: true });
+// Keep bookmarked datasets explicitly dated and out of the active report.
+const assetRoot = path.join(publicDir, 'assets/v3');
+await rm(path.join(assetRoot, 'dashboard-history.js'), {force:true});
+for (const file of ['snapshot.json','dashboard-history.json']) {
+  const dest = path.join(assetRoot, 'research', file);
+  const record = JSON.parse(await readFile(dest, 'utf8'));
+  const cutoff = record.metadata?.cutoff ?? record.cutoff;
+  if (!Number.isFinite(Date.parse(cutoff))) throw Error('Missing archive cutoff');
+  const archive = {status:'Archived', cutoff, currentReport:'/api/research'};
+  await writeFile(dest, JSON.stringify({archive,...record}));
+}
 await copyFile(path.join(root, 'favicon.svg'), path.join(publicDir, 'favicon.svg'));
 
 const posts = (await readdir(path.join(root, 'src/content/blog')))
