@@ -62,3 +62,24 @@ for (const hostname of ['tradestacks.dev','www.tradestacks.dev','tradestacks-web
   await assert.rejects(site.loadResearch(),/Synthetic feed outside preview/);
 }
 console.log('PASS production feed, preview isolation and local archive');
+
+const enriched=structuredClone(data);
+const sample={generated:3,rejected:4,ignored:1,no_signal:2};
+enriched.history.decisions=d.sessions.map(({date})=>({date,...sample,total:10}));
+for(const [key,value] of Object.entries(sample)) enriched.snapshot.signals[key]=value*d.sessions.length;
+const point={instrument:'Nifty Bank',time:'14:15:00',date:d.sessions[0].date,spot:123,stale:true};
+enriched.history.market=[point];
+context.validateResearch(enriched);
+for(const damage of [
+  x=>x.history.decisions[0].total++,
+  x=>x.history.decisions.push(x.history.decisions[0]),
+  x=>x.history.decisions.pop(),
+  x=>x.history.market.push(point),
+  x=>x.history.market[0].time='30:00:01',
+  x=>x.history.market[0].stale=null
+]){
+ const invalid=structuredClone(enriched);
+ damage(invalid);
+ assert.throws(()=>context.validateResearch(invalid));
+}
+console.log('PASS decision counts and market observations');
