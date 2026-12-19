@@ -9,3 +9,7 @@ Run node scripts/check-research-feed.mjs with an optional path to a candidate JS
 ## Browser checks
 
 Build the site, then serve dist with `python3 -m http.server 8491 --bind 127.0.0.1 --directory dist`. With Playwright and Chromium installed, run `node scripts/check-report-ui.mjs`. Pass a validated report path as an optional argument to test another response. The test intercepts the local API route and exercises desktop and mobile widths. It never writes to KV.
+
+## Preview availability
+
+Keep a synthetic report at `research-latest` in the preview-only namespace without a time-to-live. A missing key or binding returns HTTP 503. Check the preview binding and the key separately. Validate the fixture with the feed checks and confirm the visible synthetic notice. Never connect preview to the production namespace or copy real records into preview.

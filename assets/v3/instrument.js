@@ -23,7 +23,7 @@ $('stage-desc').textContent=step===s.end?s.desc+(k<2?' Assumed option gross '+mo
 $('stop-explanation').textContent=stop?(k===2?'Stopped at Validation. The signal was rejected, so nothing was executed.':'Stopped at Option selection & quote. No usable execution quote was available, so nothing was executed.'):'';
 $('prev').disabled=step===0;$('next').disabled=step===s.end;
 scenarioButtons.forEach((b,i)=>{b.setAttribute('aria-checked',String(i===k));b.tabIndex=i===k?0:-1});
-stageButtons.forEach((b,i)=>{b.disabled=i>s.end;b.classList.toggle('done',i<step);if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.setAttribute('aria-label','Stage '+(i+1)+': '+stages[i]+(i>s.end?' — unreachable':i===step?' — current':i<step?' — done':''))});
+stageButtons.forEach((b,i)=>{b.disabled=i>s.end;b.classList.toggle('done',i<step);if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');b.setAttribute('aria-label','Stage '+String(i+1).padStart(2,'0')+': '+stages[i]+(i>s.end?' — unreachable':i===step?' — current':i<step?' — done':''))});
 $('pattern-context').textContent=mode?pattern.name+' · '+(pattern.direction>0?'CALL':'PUT')+' illustration':'Standard synthetic decision trace';
 $('pattern-note').textContent=mode?(step===3?pattern.note:step===4?'Illustrative setup confirmation; a pattern is not an order.':step===5?pattern.confirm:''):'';
 if(!mode){

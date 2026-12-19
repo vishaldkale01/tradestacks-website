@@ -1,5 +1,8 @@
 /* Theme selection has priority over the legacy dark default. */
-html:root {color-scheme:light dark}
+html:root {color-scheme:light}
+@media (prefers-color-scheme:dark) {
+  html:root:not([data-theme]) {color-scheme:dark}
+}
 html:root[data-theme=dark]{color-scheme:dark}
 html:root[data-theme=light]{color-scheme:light}
 html:root,html:root[data-theme],html:root:not([data-theme]),body .instrument,body .gate-preview,body .case-takeaway,body .loss-compare,body .docs-code,body .journal-prose pre {
@@ -103,3 +106,7 @@ body .theme-control .appearance-option:not([aria-checked=true])>span {color:var(
 body .theme-control .appearance-option:not([aria-checked=true]):hover>span {background:var(--raised)}
 body .site-header .appearance-trigger svg {color:var(--link)}
 body .site-footer .footer-wordmark span {color:var(--link)}
+
+/* Align code backgrounds with the theme even when the highlighter sets inline colors. */
+body.inner main .journal-prose pre.astro-code {background-color:var(--raised)!important}
+body a.skip {background:var(--panel);color:var(--fg)}

@@ -117,3 +117,6 @@ body.theme-dark {--bg:#090b10;--surface:#11151d;--surface2:#191f2b;--line:#2a324
 body.theme-light {--bg:#f6f8fc;--surface:#fff;--surface2:#edf3ff;--line:#d6e0ef;--text:#111a2b;--blue:#1657bc}
 body .card,body .an-chart-card,body .metric {border-radius:14px}
 body .page-heading h1 {font-family:system-ui,sans-serif;letter-spacing:-.045em}
+
+body .page-footer {color:var(--muted)}
+body .connection.standby {color:var(--text)}
