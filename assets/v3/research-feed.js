@@ -45,6 +45,30 @@ function validateResearch({schema, snapshot: d, history: h}) {
     if (!Array.isArray(d[k]) || d[k].some(r=>/[<>&"']/.test(String(r.category || r.month))))
       throw Error('Invalid report');
   }
+  if (h.decisions !== undefined) {
+    const fields = ['generated','rejected','ignored','no_signal'];
+    const remaining = new Set(d.sessions.map(row=>row.date));
+    const totals = Object.fromEntries(fields.map(k=>[k,0]));
+    if (!Array.isArray(h.decisions)) throw Error('Invalid decisions');
+    for (const row of h.decisions) {
+      if (!remaining.delete(row.date) || !Number.isSafeInteger(row.total) || row.total < 1 ||
+          fields.some(k=>!Number.isSafeInteger(row[k]) || row[k]<0) ||
+          fields.reduce((sum,k)=>sum+row[k],0)!==row.total)
+        throw Error('Invalid decision counts');
+      for (const k of fields) totals[k]+=row[k];
+    }
+    for (const k of fields) {
+      if (remaining.size ? d.signals[k]!=null : totals[k]!==d.signals[k])
+        throw Error('Decision coverage mismatch');
+    }
+    const marketDates=new Set(d.sessions.map(row=>row.date));
+    for (const row of h.market) {
+      if (!marketDates.delete(row.date) || row.instrument!=='Nifty Bank' ||
+          typeof row.stale!=='boolean' || !/^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(row.time) ||
+          [row.spot,row.pcr,row.vwap].some(n=>n!=null&&!Number.isFinite(n)))
+        throw Error('Invalid observation');
+    }
+  }
   return [d,h];
 }
 async function loadResearch(url=RESEARCH_URL) {
