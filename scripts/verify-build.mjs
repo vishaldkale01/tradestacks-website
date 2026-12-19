@@ -47,6 +47,12 @@ for (const file of [...mainRoutes,'roadmap/index.html','blog/index.html',...post
   assert(html.includes('href="/blog/"'), 'Journal link missing on ' + file);
   for (const [,uri] of html.matchAll(/\b(?:src|href)="(\/[^"#?]+)"/g)) {
     if (uri.startsWith('//')) continue;
+    if (uri === '/api/research') {
+      const routes = JSON.parse(await readFile(path.join(dist,'_routes.json'),'utf8'));
+      assert(routes.include.includes(uri));
+      assert((await stat(path.join(root,'functions/api/research.js'))).isFile());
+      continue;
+    }
     const filePath = uri === '/' ? path.join(dist,'index.html') : path.join(dist, uri.replace(/^\//,''));
     let found = false;
     for (const variant of [filePath, path.join(filePath,'index.html'),filePath+'.html']) {
@@ -64,7 +70,14 @@ for (const key of ['monthly','sessions','strategies','market-regimes','direction
 }
 assert.equal(snapshot.signals.unique_exact_matches,snapshot.summary.trades);
 for(const name of ['tokens.css','editorial.css','homepage.css','instrument.js']) assert((await stat(path.join(dist,'assets/v3',name))).isFile());
-console.log('PASS: V3 static research dataset and shared assets');
+const history = JSON.parse(await readFile(path.join(dist,'assets/v3/research/dashboard-history.json'),'utf8'));
+for (const file of [snapshot,history]) {
+  assert.equal(file.archive.status,'Archived');
+  assert.equal(file.archive.cutoff,snapshot.metadata.cutoff);
+}
+assert.equal(history.cutoff,snapshot.metadata.cutoff);
+await assert.rejects(stat(path.join(dist,'assets/v3/dashboard-history.js')), {code:'ENOENT'});
+console.log('PASS: dated archives and shared assets');
 
 for (const page of [...mainRoutes,'roadmap/index.html','blog/index.html',...posts.map(name=>'blog/'+name.slice(0,-3)+'/index.html'),'404.html']) {const html=await readFile(path.join(dist,page),'utf8');assert(html.includes('/assets/v3/theme.js'),page+' theme boot missing');assert(html.includes('id="theme-preference"'),page+' theme selector missing');}
 console.log('PASS: theme boot and selector present on all public routes and 404');
@@ -94,3 +107,12 @@ for (const page of themedPages) {
 const workspaceHtml = await readFile(path.join(dist, 'assets/v3/workspace/index.html'), 'utf8');
 assert(workspaceHtml.includes('value="site"'), 'Workspace must support following the site theme');
 console.log('PASS: shared styles and theme controls on ' + themedPages.length + ' pages plus workspace');
+
+for (const html of [home,workspaceHtml]) {
+  assert.match(html, /<noscript>[^<]*<p>[^<]*<a href="\/api\/research"/);
+  assert.doesNotMatch(html, /research\/(?:snapshot|dashboard-history)\.json|Loading…|₹2,022.11|Awaiting report/);
+}
+assert.match(home,/id="overview-data" hidden/);
+assert.match(home,/id="report-data" hidden/);
+assert.match(workspaceHtml,/body:not\(\.report-ready\)/);
+await import('./check-research-feed.mjs');

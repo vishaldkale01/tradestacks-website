@@ -36,15 +36,29 @@ for(const damage of [
  assert.throws(()=>context.validateResearch(invalid));
 }
 context.fetch=async()=>({ok:false});
-await assert.rejects(context.loadResearch('https://example.invalid/'),/unavailable/);
+await assert.rejects(context.loadResearch(),/unavailable/);
 console.log('PASS research feed and error cases');
-const local={AbortSignal,location:{hostname:'localhost'},fetch:async path=>{
-  assert.ok(path.startsWith('/assets/v3/research/'));
-  return Response.json(JSON.parse(read(path.slice('/assets/v3/'.length))));
-}};
-runInNewContext(read('research-feed.js'),local);
-await local.loadResearch();
-assert.match(local.reportTime(h.cutoff),/^Archived/);
+// No host may substitute an archived report on a failed refresh.
+for (const hostname of ['localhost','tradestacks.dev','other.example']) {
+  const calls=[];
+  const test={AbortSignal,location:{hostname},fetch:async path=>{
+    calls.push(path);
+    return new Response(null,{status:503});
+  }};
+  runInNewContext(read('research-feed.js'),test);
+  await assert.rejects(test.loadResearch(),/unavailable/);
+  assert.deepEqual(calls,['/api/research']);
+  test.fetch=async()=>Response.json({...data,archive:{status:'Archived'}});
+  await assert.rejects(test.loadResearch(),/Archived report/);
+}
+let blob;
+context.document={createElement:()=>({})};
+context.URL={createObjectURL:value=>{blob=value;return 'blob:report'}};
+context.Blob=Blob;
+const link=context.reportDownload(d);
+assert.deepEqual(JSON.parse(await blob.text()),data.snapshot);
+assert.ok(link.download.includes(h.cutoff.slice(0,10)));
+assert.equal(link.href,'blob:report');
 if(d.metadata.status==='Synthetic test only') assert.match(context.reportTime(h.cutoff),/^Synthetic/);
 for (const hostname of ['tradestacks.dev','www.tradestacks.dev','tradestacks-website.pages.dev']) {
   const candidate=structuredClone(data);
@@ -61,7 +75,7 @@ for (const hostname of ['tradestacks.dev','www.tradestacks.dev','tradestacks-web
   candidate.snapshot.metadata.status='Synthetic test only';
   await assert.rejects(site.loadResearch(),/Synthetic feed outside preview/);
 }
-console.log('PASS production feed, preview isolation and local archive');
+console.log('PASS production feed, preview isolation and download consistency');
 
 const enriched=structuredClone(data);
 const sample={generated:3,rejected:4,ignored:1,no_signal:2};

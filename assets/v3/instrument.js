@@ -86,5 +86,41 @@ function research(){if(!DATA)return;const v=$('view').value,n=recordedWindow,dat
 let rows=isDates?r:DATA[v],cols,key,plot='';if(v==='signals'){rows=[{metric:'Unique matches',value:rows.unique_exact_matches},{metric:'Logical signal ID',value:rows.logical_id_matches},{metric:'Legacy ObjectId',value:rows.object_id_matches},{metric:'Unmatched or ambiguous',value:rows.unmatched_or_ambiguous},{metric:'Generated',value:rows.generated},{metric:'Rejected',value:rows.rejected},{metric:'Conversion',value:rows.conversion_rate}];cols=[['metric','Metric'],['value','Value']]}else if(v==='accounting-era'){cols=[['month','Month'],['records','Records'],['zero_net','Zero net'],['mismatch','Mismatch']]}else{key=isDates?'date':v==='monthly'?'month':'category';cols=[[key,isDates?'Recorded date':v==='monthly'?'Month':'Category'],['trades','Trades'],['wins','Wins'],['losses','Losses'],['net','Net']];if(v==='monthly'||isDates)cols.push(['gross','Gross'],['charges','Est. charges']);if(isDates)cols.push(['cumulative','Full-cohort cumulative']);}
 researchPage=Math.min(researchPage,Math.max(0,Math.ceil(rows.length/pageSize)-1));const shown=rows.slice(researchPage*pageSize,(researchPage+1)*pageSize);if(key)plot=chart(isDates?rows:v==='monthly'?rows:shown,key,isDates&&chartType==='cumulative');$('research-view').innerHTML=plot+'<div class="research-table-title">Detailed records <span>5 rows per page</span></div>'+table(shown,cols)+pager(rows.length);for(const [id,delta] of [['research-prev',-1],['research-next',1]])$(id).onclick=()=>{researchPage+=delta;research();const control=$(id);(control.disabled?$(delta<0?'research-next':'research-prev'):control).focus()}}
 $('view').onchange=()=>{researchPage=0;research()};document.querySelectorAll('[data-window]').forEach(b=>b.onclick=()=>{recordedWindow=Number(b.dataset.window);researchPage=0;document.querySelectorAll('[data-window]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));research()});document.querySelectorAll('[data-chart]').forEach(b=>b.onclick=()=>{chartType=b.dataset.chart;document.querySelectorAll('[data-chart]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));research()});
-document.documentElement.classList.add('js');render();try {[DATA]=await loadResearch();drawOverview(DATA);}catch(error){DATA=null;document.getElementById('feed-status').textContent='Paper results unavailable';document.getElementById('research-summary').replaceChildren();document.getElementById('research-view').textContent='Research dataset unavailable. Please reload or use the static dataset link above.';}if(DATA){const d=DATA.summary,m=DATA.metadata;document.getElementById('research-summary').innerHTML=[['Net paper ledger',money(d.net)],['Losing / retained trades',d.losses+' / '+d.trades],['Estimated charges',money(d.charges)],['Win rate',(d.win_rate*100).toFixed(2)+'%'],['Net profit factor',(d.profit_factor?.toFixed(2) ?? 'Unavailable')],['Session-end decline',money(d.drawdown)]].map(([label,val])=>'<div class="stat"><span>'+label+'</span><strong>'+val+'</strong></div>').join('')+'<p>Gross '+money(d.gross)+' · <a id="export-snapshot" download="snapshot.json">Download dated aggregate dataset</a> · Estimated charges, not actual broker charges.</p>';document.getElementById('export-snapshot').href=URL.createObjectURL(new Blob([JSON.stringify(DATA)],{type:'application/json'}));document.getElementById('coverage').textContent=`Event-time cutoff ${m.cutoff}; coverage ${m.coverage.join(' to ')}. ${m.raw_recent} recent records, ${m.excluded} excluded; ${m.usable_dates} retained dates. Signal counts reflect recorded decisions where available. Conversion is unavailable.`;research();}else{$('view').disabled=true;document.querySelectorAll('[data-window]').forEach(b=>b.disabled=true);}
+document.documentElement.classList.add('js');
+render();
+$('feed-status').textContent = 'Loading paper results…';
+$('report-message').textContent = 'Loading research report…';
+try {
+  [DATA] = await loadResearch();
+  const d = DATA.summary, m = DATA.metadata;
+  drawOverview(DATA);
+  const metrics = [['Net paper ledger',money(d.net)],['Losing / retained trades',d.losses+' / '+d.trades],['Estimated charges',money(d.charges)],['Win rate',(d.win_rate*100).toFixed(2)+'%'],['Net profit factor',(d.profit_factor?.toFixed(2) ?? 'Unavailable')],['Session-end decline',money(d.drawdown)]];
+  const source = document.createElement('p');
+  source.append('Gross '+money(d.gross)+' · ', reportDownload(DATA),
+    ' · Estimated charges, '+reportTime(m.cutoff));
+  $('research-summary').replaceChildren(...metrics.map(([label,value])=>{
+    const card = document.createElement('div');
+    card.className = 'stat';
+    const name = document.createElement('span'), figure = document.createElement('strong');
+    name.textContent = label;
+    figure.textContent = value;
+    card.append(name,figure);
+    return card;
+  }),source);
+  $('coverage').textContent = 'Coverage '+m.coverage.join(' to ')+'. '+m.raw_recent+
+    ' records, '+m.excluded+' excluded, '+m.usable_dates+' retained dates. Conversion is unavailable.';
+  research();
+  $('overview-data').hidden = false;
+  $('report-data').hidden = false;
+  $('report-message').hidden = true;
+} catch {
+  DATA = null;
+  $('feed-status').textContent = 'Paper results unavailable';
+  $('research-summary').replaceChildren();
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.textContent = 'Reload report';
+  retry.onclick = () => location.reload();
+  $('report-message').replaceChildren('The research report is unavailable. ',retry);
+}
 })();

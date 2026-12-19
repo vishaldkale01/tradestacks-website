@@ -1,6 +1,4 @@
 const PREVIEW_FEED = globalThis.location?.hostname.endsWith('.tradestacks-website.pages.dev');
-const PRODUCTION_FEED = ['tradestacks.dev', 'www.tradestacks.dev', 'tradestacks-website.pages.dev'].includes(globalThis.location?.hostname);
-const RESEARCH_URL = (PREVIEW_FEED || PRODUCTION_FEED) ? '/api/research' : '';
 let syntheticFeed = false;
 function validateResearch({schema, snapshot: d, history: h}) {
   const n = d.summary.trades;
@@ -71,33 +69,41 @@ function validateResearch({schema, snapshot: d, history: h}) {
   }
   return [d,h];
 }
-async function loadResearch(url=RESEARCH_URL) {
+async function loadResearch() {
   async function read(path) {
     const r = await fetch(path,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(15000)});
     if (!r.ok) throw Error('Research unavailable');
     return r.json();
   }
-  if (url) {
-    const bundle = await read(url);
-    const pair = validateResearch(bundle);
-    syntheticFeed = pair[0].metadata.status === 'Synthetic test only';
-    if (syntheticFeed && !PREVIEW_FEED) throw Error('Synthetic feed outside preview');
-    if (syntheticFeed && globalThis.document) {
-      const notice = document.createElement('div');
-      notice.textContent = 'Synthetic preview · All research figures on this page are test data.';
-      notice.setAttribute('role','status');
-      notice.style.cssText = 'padding:12px;text-align:center;background:#ffdc88;color:#171d29;font:600 14px system-ui';
-      document.body.prepend(notice);
-    }
-    return pair;
+  const bundle = await read('/api/research');
+  if (bundle.archive || bundle.snapshot?.archive || bundle.history?.archive)
+    throw Error('Archived report');
+  const pair = validateResearch(bundle);
+  syntheticFeed = pair[0].metadata.status === 'Synthetic test only';
+  if (syntheticFeed && !PREVIEW_FEED) throw Error('Synthetic feed outside preview');
+  if (syntheticFeed && globalThis.document) {
+    const notice = document.createElement('div');
+    notice.textContent = 'Synthetic preview · All research figures on this page are test data.';
+    notice.setAttribute('role','status');
+    notice.style.cssText = 'padding:12px;text-align:center;background:#ffdc88;color:#171d29;font:600 14px system-ui';
+    document.body.prepend(notice);
   }
-  const [snapshot,history] = await Promise.all(['snapshot','dashboard-history'].map(
-    k=>read('/assets/v3/research/'+k+'.json')));
-  return validateResearch({schema:1,snapshot,history});
+  return pair;
 }
+
+function reportDownload(snapshot) {
+  const link = document.createElement('a');
+  const cutoff = new Date(snapshot.metadata.cutoff).toISOString().replaceAll(':','-');
+  link.id = 'export-snapshot';
+  link.download = (syntheticFeed ? 'synthetic-' : 'paper-report-') + cutoff + '.json';
+  link.textContent = 'Download this summary (JSON)';
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(snapshot)], {type:'application/json'}));
+  return link;
+}
+
 function reportTime(cutoff) {
   const age = Date.now()-Date.parse(cutoff);
-  const label = syntheticFeed ? 'Synthetic test' : !RESEARCH_URL ? 'Archived' : age>96*3600000 ? 'Stale' : 'Provisional';
+  const label = syntheticFeed ? 'Synthetic test' : age>96*3600000 ? 'Stale' : 'Provisional';
   return label+' · '+new Date(cutoff).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' IST';
 }
 function drawOverview(d) {
