@@ -1,0 +1,105 @@
+/* Theme selection has priority over the legacy dark default. */
+html:root {color-scheme:light dark}
+html:root[data-theme=dark]{color-scheme:dark}
+html:root[data-theme=light]{color-scheme:light}
+html:root,html:root[data-theme],html:root:not([data-theme]),body .instrument,body .gate-preview,body .case-takeaway,body .loss-compare,body .docs-code,body .journal-prose pre {
+ --canvas:light-dark(#f6f8fc,#090b10);--panel:light-dark(#fff,#11151d);
+ --raised:light-dark(#edf3ff,#191f2b);--fg:light-dark(#111a2b,#f5f8ff);
+ --sub:light-dark(#475973,#abb7ca);--edge:light-dark(#d6e0ef,#2a3241);
+ --link:light-dark(#1657bc,#80b5ff);--width:min(1180px,90%);
+ --ts-page:var(--canvas);--ts-surface:var(--panel);--ts-raised:var(--raised);
+ --ts-fg:var(--fg);--ts-muted:var(--sub);--ts-accent:var(--link);
+ --ts-border:var(--edge);--ts-divider:var(--edge);--ts-button:#205de0;--ts-onbutton:#fff;
+ --ts-positive:light-dark(#086746,#6ce3bf);--ts-negative:light-dark(#aa233d,#ff96ab);
+ --ts-warning:light-dark(#885100,#ffcf73);--ts-grid:var(--edge);
+ --paper:var(--canvas);--ink:var(--fg);--rule:var(--edge);--accent:var(--link);
+ --bg:var(--canvas);--bg-soft:var(--raised);--surface:var(--panel);--surface-2:var(--raised);
+ --text:var(--fg);--muted:var(--sub);--dim:var(--sub);--line:var(--edge);--line-soft:var(--edge);
+ --mint:var(--link);--mint-bright:var(--link);--blue:var(--link);--mint-dark:var(--raised);
+ --font-editorial:system-ui,sans-serif;--font-body:system-ui,sans-serif;--radius:16px;
+}
+body.inner {background:var(--canvas);color:var(--fg);font:16px/1.65 system-ui,sans-serif}
+body .site-header,body .site-footer,body .site-nav {background:var(--canvas);color:var(--fg);border-color:var(--edge)}
+body .nav-shell,body .site-footer .container {width:var(--width);max-width:none;margin:auto;padding-inline:0}
+body .logoText {font:700 21px system-ui;color:var(--fg);letter-spacing:-.05em}
+.brand-mark img {border-radius:10px}
+body .site-nav a,body .footer-links a {color:var(--sub);font:500 14px system-ui}
+body .site-nav a:hover,body .site-nav a[aria-current],body .footer-links a:hover {color:var(--link)}
+body .site-header .header-github {background:#215fe0;color:#fff;border:none;border-radius:9px}
+body .appearance-pill {background:#4387ff}
+body .theme-control .appearance-option[aria-checked=true] {color:white;background:#215fe0;border-radius:7px}
+body .site-header .menu-toggle {padding:0;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--edge);color:var(--fg)}
+body .site-header .site-nav.is-open {background:var(--panel);flex-direction:column;align-items:stretch;gap:3px}
+body .site-footer {border-top:1px solid var(--edge);padding:46px 0}
+body .site-footer p {font:16px/1.65 system-ui;color:var(--sub)}
+body .site-footer .legal-copy,body .footer-bottom {font-size:13px;color:var(--sub);max-width:none;border-color:var(--edge)}
+body .footer-wordmark,body .footer-wordmark span,body .footer-wordmark b {color:var(--fg)}
+.inner main :is(.page-hero,.journal-article-hero,.journal-hero) {
+ padding:clamp(44px,6vw,90px) 0;background:radial-gradient(ellipse at 76% 0,#317eff17,transparent 65%),var(--canvas);
+ border-bottom:1px solid var(--edge)
+}
+.inner main h1 {font:700 clamp(38px,5.1vw,74px)/1.06 system-ui;letter-spacing:-.058em;color:var(--fg);margin:20px 0;overflow-wrap:anywhere}
+.inner main h1 em,.inner main h2 span,.inner main h2 em {font:inherit;letter-spacing:inherit;color:var(--link)}
+.inner main h2 {font:650 clamp(28px,3.4vw,48px)/1.13 system-ui;letter-spacing:-.045em;color:var(--fg)}
+.inner main h3,.inner main .journal-card h2,.inner main .docs-chapter h2 {font:620 clamp(21px,2vw,28px)/1.24 system-ui;letter-spacing:-.03em;color:var(--fg)}
+.inner main :is(.eyebrow,.section-overline,.social-kicker,.journal-category,.journal-read-link,.detail-status) {font:600 13px system-ui;letter-spacing:.02em;color:var(--link)}
+.inner main :is(.page-hero p,.journal-hero p,.journal-article-hero p) {color:var(--sub);font:400 clamp(16px,1.35vw,19px)/1.65 system-ui;max-width:70ch}
+.inner .section {padding-block:clamp(42px,5vw,78px)}
+.inner main :is(.detail-card,.capability,.risk-grid article,.milestone-grid article,.research-step,.truth-card,.social-card,.journal-card,.journal-toc,.docs-sidebar,.engine-node,.strategy-group,.gate-item,.case-stats>div,.case-evidence>div,.case-steps>div,.note-band,.journal-console,.research-feature-inner,.contact-topics) {
+ background:var(--panel);border:1px solid var(--edge);border-radius:16px;color:var(--fg);box-shadow:none;min-width:0;padding:clamp(18px,2vw,28px)
+}
+.inner main :is(.detail-grid,.capability-grid,.risk-grid,.milestone-grid,.research-steps,.research-truth,.journal-grid,.social-grid,.strategy-groups,.case-stats) {gap:16px;border:0;background:none}
+.inner main :is(.button,.journal-back) {border-radius:10px;font:600 15px system-ui}
+.inner main .button-primary {background:#215fe0;color:white;border-color:#215fe0}
+.inner main .button-outline {background:var(--panel);color:var(--fg);border-color:var(--edge)}
+.inner main :is(.page-pills span,.strategy-tags span,.journal-tags span) {background:var(--raised);border-radius:24px;color:var(--link);border:1px solid var(--edge)}
+.inner main .journal-prose {font:400 18px/1.8 system-ui;color:var(--fg);min-width:0}
+.inner main .journal-prose h2 {font-size:clamp(25px,2.6vw,35px)}
+.inner main .journal-prose h3 {font-size:22px}
+.inner main :is(.docs-code,.journal-prose pre,.journal-prose pre code,.case-takeaway,.loss-compare,.gate-preview) {background:var(--raised);color:var(--fg);color-scheme:inherit;border-radius:14px;border-color:var(--edge)}
+.inner :is(.docs-main,.docs-chapter,.journal-reading-grid>*,.case-table-wrap) {min-width:0;overflow-wrap:anywhere}
+.inner main :is(.case-table-wrap,.journal-prose pre,.docs-code) {overflow-x:auto}
+.inner .historical-workspace-frame {border-radius:16px!important}
+.inner main :is(.section-intro p,.detail-card p,.social-card p,.journal-card p,.truth-card p,.research-step p,.gate-item p) {color:var(--sub)}
+.inner main .signal-pulse {background:var(--link);box-shadow:none}
+body .terminal,body #engine #instrument {color-scheme:inherit;background:var(--panel);color:var(--sub);border-color:var(--edge)}
+body .terminal :is(strong,.plot legend,.stats b),body #instrument .readout h2 {color:var(--fg)}
+body .terminal .stats div,body #instrument #scene,body #instrument :is(button,select) {background:var(--raised);color:var(--fg);color-scheme:inherit;border-color:var(--edge)}
+body .terminal .stats div:first-child b {color:var(--ts-positive)}
+body .terminal a,body #instrument :is(.eyebrow,.instrument-state) {color:var(--link)}
+body .terminal .plot svg {background:linear-gradient(var(--edge) 1px,transparent 1px) 0 0/100% 25%}
+body .terminal .plot input:checked+label {background:#215fe0;color:white}
+body #instrument .readout p {color:var(--sub)}
+body #instrument :is(button[aria-checked=true],button[aria-current=step],#next,button:hover) {background:#215fe0;color:#fff}
+#scene [fill="#bed2c9"],#scene text {fill:var(--sub)}
+#scene [stroke="#45615e"] {stroke:var(--edge)}
+#scene [stroke="#8ce0c4"],.terminal .cumulative polyline {stroke:var(--link)}
+.terminal .cumulative circle {fill:var(--link)}
+@media(max-width:600px){
+ body .logoText {font-size:18px}
+ .inner main h1 {font-size:clamp(33px,9.8vw,48px)}
+ .inner main .journal-prose {font-size:16px}
+ .inner .container {max-width:100%}
+}
+body .theme-control .appearance-pill {display:none}
+body .theme-control .appearance-option[aria-checked=true]>span {background:#215fe0;color:white}
+body #instrument :is(.instrument-head,.pattern-context,.trace-meta,.trace-caption,.trace-legend,#scenario-label,#stage-label,.trace-legend span,.pattern-note,.readout p) {color:var(--sub)}
+body #instrument .stage-segments button span {color:inherit}
+body #instrument .readout {border-color:var(--edge)}
+body #instrument #scene [stroke="#7fe3c0"] {stroke:var(--ts-positive)}
+body #instrument #scene [stroke="#f1a095"] {stroke:var(--ts-negative)}
+body #instrument #scene [fill="#7fe3c0"] {fill:var(--ts-positive)}
+body #instrument #scene [fill="#f1a095"] {fill:var(--ts-negative)}
+body #instrument #scene [fill="#142c2e"] {fill:var(--panel)}
+.inner .research-feature-banner,.inner .bands-section {background:var(--raised);color:var(--fg)}
+.inner main .case-status {color:var(--fg);background:var(--raised);border-color:var(--link);border-radius:12px}
+.inner main :is(.docs-code,.journal-prose pre) code {background:transparent;color:var(--fg)}
+.inner main :is(.gate-preview,.loss-compare,.case-takeaway) :is(p,small,span,strong) {color:var(--fg)}
+.inner main .journal-console {color:var(--fg)}
+@media(max-width:1199px){body .appearance-options {background:var(--panel)}}
+.inner main .system-flow article {background:var(--panel);border-radius:16px;border-color:var(--edge)}
+body .theme-control :is(.appearance-options,.appearance-trigger) {background:var(--panel);border-color:var(--edge);color:var(--fg)}
+body .theme-control .appearance-option:not([aria-checked=true])>span {color:var(--sub)}
+body .theme-control .appearance-option:not([aria-checked=true]):hover>span {background:var(--raised)}
+body .site-header .appearance-trigger svg {color:var(--link)}
+body .site-footer .footer-wordmark span {color:var(--link)}
