@@ -80,3 +80,17 @@ assert.equal((roadmap.match(/class="rm-history-list"/g)||[]).length,1);
 assert(!roadmap.includes('data-rm-tab'), 'Old tab navigation remains');
 assert.deepEqual([...roadmap.matchAll(/github\.com\/vishaldkale01\/tradestacks-website\/issues\/(\d+)/g)].map(m=>Number(m[1])).sort((a,b)=>a-b),Array.from({length:18},(_,i)=>i+13));
 console.log('PASS: compact homepage, dedicated roadmap route and issue coverage');
+
+const themedPages = [...new Set([...mainRoutes, 'roadmap/index.html', '404.html', 'blog/index.html',
+  ...posts.map(name => 'blog/' + name.slice(0, -3) + '/index.html')])];
+for (const page of themedPages) {
+  const html = await readFile(path.join(dist, page), 'utf8');
+  for (const file of ['/styles.css', '/assets/v3/site-theme.css', '/assets/v3/theme.js']) {
+    assert(html.includes('"' + file + '"'), page + ' is missing ' + file);
+    assert((await stat(path.join(dist, file))).isFile());
+  }
+  assert.equal(html.match(/id="theme-preference"/g)?.length, 1, page + ' must have one theme selector');
+}
+const workspaceHtml = await readFile(path.join(dist, 'assets/v3/workspace/index.html'), 'utf8');
+assert(workspaceHtml.includes('value="site"'), 'Workspace must support following the site theme');
+console.log('PASS: shared styles and theme controls on ' + themedPages.length + ' pages plus workspace');
